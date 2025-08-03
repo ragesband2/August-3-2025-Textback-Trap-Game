@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Textback Trap Game</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .game-container {
+            width: 90%;
+            max-width: 800px;
+            background: rgba(22, 33, 62, 0.8);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .game-title {
+            font-size: 28px;
+            font-weight: bold;
+            color: #f39c12;
+            text-shadow: 0 0 10px rgba(243, 156, 18, 0.5);
+        }
+
+        .game-stats {
+            display: flex;
+            gap: 20px;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 8px 15px;
+            border-radius: 20px;
+        }
+
+        .heart {
+            color: #e74c3c;
+            font-size: 20px;
+        }
+
+        .level-indicator {
+            color: #3498db;
+            font-weight: bold;
+        }
+
+        .game-content {
+            margin-bottom: 30px;
+        }
+
+        .scenario-container {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .scenario-title {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #3498db;
+        }
+
+        .scenario-description {
+            font-size: 18px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .phone-screen {
+            background: #000;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 2px solid #444;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .message {
+            background: rgba(52, 152, 219, 0.2);
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-left: 4px solid #3498db;
+            animation: fadeIn 0.5s;
+        }
+
+        .message.sent {
+            background: rgba(46, 204, 113, 0.2);
+            border-left-color: #2ecc71;
+            text-align: right;
+        }
+
+        .choices-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .choice-btn {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            border: none;
+            border-radius: 10px;
+            padding: 15px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .choice-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        .choice-btn.danger {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+
+        .choice-btn.danger:hover {
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+        }
+
+        .game-over-screen, .level-complete-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            border-radius: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.5s;
+        }
+
+        .game-over-screen.active, .level-complete-screen.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .game-over-title, .level-complete-title {
+            font-size: 36px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .game-over-title {
+            color: #e74c3c;
+        }
+
+        .level-complete-title {
+            color: #2ecc71;
+        }
+
+        .restart-btn, .next-level-btn {
+            background: linear-gradient(135deg, #f39c12, #d35400);
+            border: none;
+            border-radius: 10px;
+            padding: 15px 30px;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .restart-btn:hover, .next-level-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(243, 156, 18, 0.4);
+        }
+
+        .ai-voice-indicator {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .voice-animation {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .voice-bar {
+            width: 3px;
+            height: 15px;
+            background: #3498db;
+            border-radius: 3px;
+            animation: voiceBar 1s infinite ease-in-out;
+        }
+
+        .voice-bar:nth-child(2) {
+            animation-delay: 0.2s;
+            height: 20px;
+        }
+
+        .voice-bar:nth-child(3) {
+            animation-delay: 0.4s;
+            height: 10px;
+        }
+
+        .voice-bar:nth-child(4) {
+            animation-delay: 0.6s;
+            height: 18px;
+        }
+
+        @keyframes voiceBar {
+            0%, 100% {
+                transform: scaleY(0.5);
+            }
+            50% {
+                transform: scaleY(1);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .sound-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            color: white;
+            font-size: 18px;
+        }
+
+        .sound-toggle:hover {
+            background: rgba(0, 0, 0, 0.7);
+        }
+
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 10px;
+            color: #999;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: #999;
+            border-radius: 50%;
+            animation: typingDot 1.5s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typingDot {
+            0%, 60%, 100% {
+                transform: translateY(0);
+            }
+            30% {
+                transform: translateY(-10px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <button class="sound-toggle" id="soundToggle">🔊</button>
+        
+        <div class="game-header">
+            <h1 class="game-title">Textback Trap Game</h1>
+            <div class="game-stats">
+                <div class="stat-item">
+                    <span class="heart">❤️</span>
+                    <span id="livesCount">3</span>
+                </div>
+                <div class="stat-item">
+                    <span class="level-indicator">Level: <span id="currentLevel">1</span></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-content">
+            <div class="scenario-container">
+                <h2 class="scenario-title" id="scenarioTitle">Loading scenario...</h2>
+                <p class="scenario-description" id="scenarioDescription">Loading description...</p>
+                
+                <div class="phone-screen" id="phoneScreen">
+                    <div id="messageContainer"></div>
+                    <div class="typing-indicator" id="typingIndicator" style="display: none;">
+                        <span>Someone is typing</span>
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                    </div>
+                </div>
+                
+                <div class="choices-container" id="choicesContainer">
+                    <!-- Choices will be dynamically generated -->
+                </div>
+            </div>
+        </div>
+
+        <div class="game-over-screen" id="gameOverScreen">
+            <h2 class="game-over-title">Game Over!</h2>
+            <p id="gameOverMessage">Your heart has been broken too many times.</p>
+            <button class="restart-btn" id="restartBtn">Try Again</button>
+        </div>
+
+        <div class="level-complete-screen" id="levelCompleteScreen">
+            <h2 class="level-complete-title">Level Complete!</h2>
+            <p id="levelCompleteMessage">You made the right choice!</p>
+            <button class="next-level-btn" id="nextLevelBtn">Next Level</button>
+        </div>
+
+        <div class="ai-voice-indicator" id="aiVoiceIndicator" style="display: none;">
+            <span>AI Voice:</span>
+            <div class="voice-animation">
+                <div class="voice-bar"></div>
+                <div class="voice-bar"></div>
+                <div class="voice-bar"></div>
+                <div class="voice-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Game state
+        let gameState = {
+            currentLevel: 1,
+            lives: 3,
+            soundEnabled: true,
+            gameActive: true
+        };
+
+        // Sound effects
+        const sounds = {
+            messageReceived: new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiTYIG2m98OScTgwOUarm7blmFgU7k9n1unEiBC13yO/eizEIHWq+8+OWT'),
+            messageSent: new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiTYIG2m98OScTgwOUarm7blmFgU7k9n1unEiBC13yO/eizEIHWq+8+OWT'),
+            wrongChoice: new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiTYIG2m98OScTgwOUarm7blmFgU7k9n1unEiBC13yO/eizEIHWq+8+OWT'),
+            correctChoice: new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiTYIG2m98OScTgwOUarm7blmFgU7k9n1unEiBC13yO/eizEIHWq+8+OWT'),
+            gameOver: new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiTYIG2m98OScTgwOUarm7blmFgU7k9n1unEiBC13yO/eizEIHWq+8+OWT'),
+            levelComplete: new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiTYIG2m98OScTgwOUarm7blmFgU7k9n1unEiBC13yO/eizEIHWq+8+OWT')
+        };
+
+        // Game levels data
+        const gameLevels = [
+            {
+                id: 1,
+                title: "The Ex's Text",
+                description: "You're in a new relationship, but your ex just texted you. What do you do?",
+                messages: [
+                    { sender: "ex", text: "Hey, I miss you. Can we talk?" }
+                ],
+                choices: [
+                    { text: "Reply to your ex", correct: false, penalty: 1, message: "You replied to your ex while in a new relationship. -1 life" },
+                    { text: "Ignore the text", correct: true, message: "Good choice! You're respecting your current relationship." },
+                    { text: "Tell your current partner about it", correct: true, message: "Honesty is the best policy! Your partner appreciates your transparency." }
+                ]
+            },
+            {
+                id: 2,
+                title: "Third Party Alert",
+                description: "You found out your current partner is cheating on you with someone else.",
+                messages: [
+                    { sender: "friend", text: "I saw your partner with someone else at the mall. They looked really close." },
+                    { sender: "you", text: "Are you sure? Maybe it's just a friend." },
+                    { sender: "friend", text: "They were holding hands and kissing. I'm so sorry." }
+                ],
+                choices: [
+                    { text: "Confront your partner immediately", correct: true, message: "You deserve respect! Confronting the situation is the right move." },
+                    { text: "Pretend you don't know", correct: false, penalty: 1, message: "Ignoring the problem won't make it go away. -1 life" },
+                    { text: "Cheat back to get even", correct: false, penalty: 2, message: "Two wrongs don't make a right. -2 lives" }
+                ]
+            },
+            {
+                id: 3,
+                title: "Moving On",
+                description: "You've just broken up with your partner. It's time to move on.",
+                messages: [
+                    { sender: "you", text: "I think we need to break up. This isn't working anymore." },
+                    { sender: "ex", text: "Please give me another chance. I can change!" },
+                    { sender: "ex", text: "I'll do anything to make this work." }
+                ],
+                choices: [
+                    { text: "Take them back", correct: false, penalty: 1, message: "You're not giving yourself space to heal. -1 life" },
+                    { text: "Stay firm and move on", correct: true, message: "Sometimes the hardest choice is the right one. You're on the path to healing." },
+                    { text: "Stay friends with benefits", correct: false, penalty: 1, message: "This will only complicate your healing process. -1 life" }
+                ]
+            },
+            {
+                id: 4,
+                title: "Rebound Relationship",
+                description: "Your friend suggests you start dating someone new right after your breakup.",
+                messages: [
+                    { sender: "friend", text: "You should go out with Jamie. They're really into you!" },
+                    { sender: "you", text: "I'm not sure if I'm ready to date again yet." },
+                    { sender: "friend", text: "The best way to get over someone is to get under someone new!" }
+                ],
+                choices: [
+                    { text: "Agree to the date", correct: false, penalty: 1, message: "Rebound relationships rarely work out. -1 life" },
+                    { text: "Take time for yourself first", correct: true, message: "Healing takes time. You're making a wise choice for your well-being." },
+                    { text: "Lead Jamie on without commitment", correct: false, penalty: 2, message: "That's not fair to Jamie or yourself. -2 lives" }
+                ]
+            },
+            {
+                id: 5,
+                title: "The Third Wheel",
+                description: "You're hanging out with your friend and their partner, feeling like a third wheel.",
+                messages: [
+                    { sender: "friend", text: "Hey, want to join us for dinner tonight?" },
+                    { sender: "you", text: "Sure, but won't I be intruding on your date?" },
+                    { sender: "friend", text: "No way! The more the merrier!" }
+                ],
+                choices: [
+                    { text: "Go and feel awkward all night", correct: false, penalty: 1, message: "You should have been honest about your feelings. -1 life" },
+                    { text: "Politely decline and make other plans", correct: true, message: "Good call! It's important to recognize when you need space." },
+                    { text: "Bring your own date without telling them", correct: false, penalty: 1, message: "Surprising them with an extra guest isn't considerate. -1 life" }
+                ]
+            }
+        ];
+
+        // DOM elements
+        const currentLevelElement = document.getElementById('currentLevel');
+        const livesCountElement = document.getElementById('livesCount');
+        const scenarioTitleElement = document.getElementById('scenarioTitle');
+        const scenarioDescriptionElement = document.getElementById('scenarioDescription');
+        const messageContainerElement = document.getElementById('messageContainer');
+        const choicesContainerElement = document.getElementById('choicesContainer');
+        const gameOverScreenElement = document.getElementById('gameOverScreen');
+        const gameOverMessageElement = document.getElementById('gameOverMessage');
+        const levelCompleteScreenElement = document.getElementById('levelCompleteScreen');
+        const levelCompleteMessageElement = document.getElementById('levelCompleteMessage');
+        const restartBtnElement = document.getElementById('restartBtn');
+        const nextLevelBtnElement = document.getElementById('nextLevelBtn');
+        const soundToggleElement = document.getElementById('soundToggle');
+        const aiVoiceIndicatorElement = document.getElementById('aiVoiceIndicator');
+        const typingIndicatorElement = document.getElementById('typingIndicator');
+
+        // Initialize game
+        function initGame() {
+            updateUI();
+            loadLevel(gameState.currentLevel);
+            
+            // Event listeners
+            restartBtnElement.addEventListener('click', restartGame);
+            nextLevelBtnElement.addEventListener('click', nextLevel);
+            soundToggleElement.addEventListener('click', toggleSound);
+        }
+
+        // Update UI elements
+        function updateUI() {
+            currentLevelElement.textContent = gameState.currentLevel;
+            livesCountElement.textContent = gameState.lives;
+            soundToggleElement.textContent = gameState.soundEnabled ? '🔊' : '🔇';
+        }
+
+        // Load a level
+        function loadLevel(levelId) {
+            if (levelId > gameLevels.length) {
+                // All levels completed
+                showGameComplete();
+                return;
+            }
+
+            const level = gameLevels[levelId - 1];
+            
+            // Update scenario
+            scenarioTitleElement.textContent = level.title;
+            scenarioDescriptionElement.textContent = level.description;
+            
+            // Clear previous messages and choices
+            messageContainerElement.innerHTML = '';
+            choicesContainerElement.innerHTML = '';
+            
+            // Show typing indicator
+            typingIndicatorElement.style.display = 'flex';
+            
+            // Simulate receiving messages with delay
+            let messageDelay = 0;
+            level.messages.forEach((message, index) => {
+                messageDelay += 1500;
+                setTimeout(() => {
+                    addMessage(message.sender, message.text);
+                    if (index === level.messages.length - 1) {
+                        typingIndicatorElement.style.display = 'none';
+                        showChoices(level.choices);
+                    }
+                }, messageDelay);
+            });
+            
+            // AI voice narration
+            if (gameState.soundEnabled) {
+                speakText(level.title + ". " + level.description);
+            }
+        }
+
+        // Add a message to the phone screen
+        function addMessage(sender, text) {
+            const messageElement = document.createElement('div');
+            messageElement.classList.add('message');
+            
+            if (sender === 'you') {
+                messageElement.classList.add('sent');
+            }
+            
+            messageElement.textContent = text;
+            messageContainerElement.appendChild(messageElement);
+            
+            // Play sound effect
+            if (gameState.soundEnabled) {
+                if (sender === 'you') {
+                    sounds.messageSent.play();
+                } else {
+                    sounds.messageReceived.play();
+                }
+            }
+            
+            // Scroll to bottom
+            messageContainerElement.scrollTop = messageContainerElement.scrollHeight;
+        }
+
+        // Show choices for the current level
+        function showChoices(choices) {
+            choicesContainerElement.innerHTML = '';
+            
+            choices.forEach((choice, index) => {
+                const choiceButton = document.createElement('button');
+                choiceButton.classList.add('choice-btn');
+                
+                if (!choice.correct) {
+                    choiceButton.classList.add('danger');
+                }
+                
+                choiceButton.textContent = choice.text;
+                choiceButton.addEventListener('click', () => makeChoice(choice));
+                
+                // Add choices with animation delay
+                setTimeout(() => {
+                    choicesContainerElement.appendChild(choiceButton);
+                }, index * 200);
+            });
+        }
+
+        // Handle player choice
+        function makeChoice(choice) {
+            // Disable all choice buttons
+            const choiceButtons = document.querySelectorAll('.choice-btn');
+            choiceButtons.forEach(button => {
+                button.disabled = true;
+            });
+            
+            // Update game state
+            if (!choice.correct) {
+                gameState.lives -= choice.penalty;
+                updateUI();
+                
+                if (gameState.lives <= 0) {
+                    // Game over
+                    if (gameState.soundEnabled) {
+                        sounds.gameOver.play();
+                    }
+                    showGameOver();
+                    return;
+                } else {
+                    if (gameState.soundEnabled) {
+                        sounds.wrongChoice.play();
+                    }
+                }
+            } else {
+                if (gameState.soundEnabled) {
+                    sounds.correctChoice.play();
+                }
+                showLevelComplete(choice.message);
+            }
+            
+            // AI voice feedback
+            if (gameState.soundEnabled) {
+                speakText(choice.message);
+            }
+        }
+
+        // Show game over screen
+        function showGameOver() {
+            gameState.gameActive = false;
+            gameOverMessageElement.textContent = "Your heart has been broken too many times. Remember: wag contact si ex kahit may iba ka na, hindi ka makamove on.";
+            gameOverScreenElement.classList.add('active');
+        }
+
+        // Show level complete screen
+        function showLevelComplete(message) {
+            levelCompleteMessageElement.textContent = message;
+            levelCompleteScreenElement.classList.add('active');
+            
+            if (gameState.soundEnabled) {
+                setTimeout(() => {
+                    sounds.levelComplete.play();
+                }, 500);
+            }
+        }
+
+        // Show game complete screen
+        function showGameComplete() {
+            gameState.gameActive = false;
+            levelCompleteMessageElement.textContent = "Congratulations! You've mastered the art of healthy relationships. Remember: single ka habambuhay kung puro rebound, wasak ka puso talaga, hindi utak pinagana e!";
+            levelCompleteScreenElement.classList.add('active');
+            nextLevelBtnElement.style.display = 'none';
+            
+            if (gameState.soundEnabled) {
+                sounds.levelComplete.play();
+            }
+        }
+
+        // Restart the game
+        function restartGame() {
+            gameState = {
+                currentLevel: 1,
+                lives: 3,
+                soundEnabled: gameState.soundEnabled,
+                gameActive: true
+            };
+            
+            gameOverScreenElement.classList.remove('active');
+            levelCompleteScreenElement.classList.remove('active');
+            nextLevelBtnElement.style.display = 'block';
+            
+            updateUI();
+            loadLevel(gameState.currentLevel);
+        }
+
+        // Go to the next level
+        function nextLevel() {
+            levelCompleteScreenElement.classList.remove('active');
+            gameState.currentLevel++;
+            updateUI();
+            loadLevel(gameState.currentLevel);
+        }
+
+        // Toggle sound on/off
+        function toggleSound() {
+            gameState.soundEnabled = !gameState.soundEnabled;
+            updateUI();
+        }
+
+        // Text-to-speech function
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                // Show AI voice indicator
+                aiVoiceIndicatorElement.style.display = 'flex';
+                
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.9;
+                utterance.pitch = 1;
+                
+                utterance.onend = () => {
+                    // Hide AI voice indicator
+                    aiVoiceIndicatorElement.style.display = 'none';
+                };
+                
+                speechSynthesis.speak(utterance);
+            }
+        }
+
+        // Start the game when the page loads
+        window.addEventListener('load', initGame);
+    </script>
+</body>
+</html>
