@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Textback Trap Game</title>
+    <title>Textback Trap Game - 100 Levels</title>
     <style>
         * {
             margin: 0;
@@ -105,6 +105,7 @@
             border: 2px solid #444;
             position: relative;
             overflow: hidden;
+            min-height: 200px;
         }
 
         .message {
@@ -323,6 +324,22 @@
                 transform: translateY(-10px);
             }
         }
+
+        .progress-bar {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3498db, #2ecc71);
+            border-radius: 4px;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
     </style>
 </head>
 <body>
@@ -337,9 +354,13 @@
                     <span id="livesCount">3</span>
                 </div>
                 <div class="stat-item">
-                    <span class="level-indicator">Level: <span id="currentLevel">1</span></span>
+                    <span class="level-indicator">Level: <span id="currentLevel">1</span>/100</span>
                 </div>
             </div>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
         </div>
 
         <div class="game-content">
@@ -405,8 +426,9 @@
             levelComplete: new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiTYIG2m98OScTgwOUarm7blmFgU7k9n1unEiBC13yO/eizEIHWq+8+OWT')
         };
 
-        // Game levels data
+        // Game levels data - 100 LEVELS
         const gameLevels = [
+            // LEVELS 1-10: EX CONTACTING
             {
                 id: 1,
                 title: "The Ex's Text",
@@ -422,7 +444,126 @@
             },
             {
                 id: 2,
-                title: "Third Party Alert",
+                title: "Ex on Social Media",
+                description: "Your ex sent you a friend request on social media. You're in a new relationship.",
+                messages: [
+                    { sender: "ex", text: "Saw your profile, looks like you're doing well. Can we be friends?" }
+                ],
+                choices: [
+                    { text: "Accept the friend request", correct: false, penalty: 1, message: "Accepting your ex's request while in a new relationship is risky. -1 life" },
+                    { text: "Decline the request", correct: true, message: "Smart move! You're protecting your current relationship." },
+                    { text: "Ask your current partner first", correct: true, message: "Good communication! Your partner will appreciate your consideration." }
+                ]
+            },
+            {
+                id: 3,
+                title: "Ex at the Party",
+                description: "You're at a party with your new partner when you see your ex across the room.",
+                messages: [
+                    { sender: "ex", text: "Hey, long time no see. Can we catch up?" }
+                ],
+                choices: [
+                    { text: "Go talk to your ex privately", correct: false, penalty: 1, message: "Talking privately with your ex at a party is disrespectful to your partner. -1 life" },
+                    { text: "Introduce your ex to your partner", correct: true, message: "Great choice! Honesty and transparency are key in relationships." },
+                    { text: "Avoid your ex completely", correct: true, message: "Sometimes avoidance is the best policy to protect your relationship." }
+                ]
+            },
+            {
+                id: 4,
+                title: "Ex's Birthday",
+                description: "It's your ex's birthday and they sent you a message. You're in a new relationship.",
+                messages: [
+                    { sender: "ex", text: "It's my birthday today. Just wanted to say I miss our old traditions." }
+                ],
+                choices: [
+                    { text: "Wish them happy birthday", correct: false, penalty: 1, message: "Wishing your ex happy birthday while in a new relationship sends mixed signals. -1 life" },
+                    { text: "Ignore the message", correct: true, message: "Good choice! You're setting healthy boundaries." },
+                    { text: "Tell your current partner about it", correct: true, message: "Honesty is important! Your partner will appreciate your openness." }
+                ]
+            },
+            {
+                id: 5,
+                title: "Ex's Emergency",
+                description: "Your ex texted you saying they're in the hospital. You're in a new relationship.",
+                messages: [
+                    { sender: "ex", text: "I'm in the hospital. Can you come visit me? I really need you." }
+                ],
+                choices: [
+                    { text: "Go to the hospital immediately", correct: false, penalty: 1, message: "Rushing to your ex's side while in a new relationship is inappropriate. -1 life" },
+                    { text: "Offer to call their family instead", correct: true, message: "Compassionate but appropriate! You're helping while respecting your relationship." },
+                    { text: "Tell your current partner and decide together", correct: true, message: "Great teamwork! Making decisions together strengthens your relationship." }
+                ]
+            },
+            {
+                id: 6,
+                title: "Ex's Apology",
+                description: "Your ex sent a long apology text for everything that went wrong. You're in a new relationship.",
+                messages: [
+                    { sender: "ex", text: "I've been thinking a lot about us. I'm sorry for everything. Can we meet to talk?" }
+                ],
+                choices: [
+                    { text: "Agree to meet them", correct: false, penalty: 1, message: "Meeting your ex while in a new relationship is asking for trouble. -1 life" },
+                    { text: "Thank them but decline", correct: true, message: "Good boundaries! You're acknowledging their apology without risking your relationship." },
+                    { text: "Tell your current partner about the message", correct: true, message: "Honesty is the best policy! Your partner will trust you more." }
+                ]
+            },
+            {
+                id: 7,
+                title: "Ex's Gift",
+                description: "You received a package from your ex. You're in a new relationship.",
+                messages: [
+                    { sender: "ex", text: "I saw this and thought of you. Hope you like it." }
+                ],
+                choices: [
+                    { text: "Accept and use the gift", correct: false, penalty: 1, message: "Accepting gifts from your ex while in a new relationship is disrespectful. -1 life" },
+                    { text: "Return the gift", correct: true, message: "Good choice! You're setting clear boundaries." },
+                    { text: "Tell your current partner about it", correct: true, message: "Transparency is important! Your partner will appreciate your honesty." }
+                ]
+            },
+            {
+                id: 8,
+                title: "Ex's Drunk Text",
+                description: "Your ex sent you a drunk text at 2 AM. You're in a new relationship.",
+                messages: [
+                    { sender: "ex", text: "I misss you sso muchhh... why didd we breakkk uppp?" }
+                ],
+                choices: [
+                    { text: "Reply to comfort them", correct: false, penalty: 1, message: "Replying to your ex's drunk text while in a new relationship is a bad idea. -1 life" },
+                    { text: "Ignore the message", correct: true, message: "Smart move! Drunk texts are never a good reason to engage with an ex." },
+                    { text: "Tell your current partner about it", correct: true, message: "Good communication! Your partner will appreciate your transparency." }
+                ]
+            },
+            {
+                id: 9,
+                title: "Ex's New Relationship",
+                description: "Your ex texted you saying they're in a new relationship. You're also in a new relationship.",
+                messages: [
+                    { sender: "ex", text: "Just wanted to let you know I've moved on and found someone new. Hope you're happy too." }
+                ],
+                choices: [
+                    { text: "Ask questions about their new partner", correct: false, penalty: 1, message: "Asking about your ex's new relationship while in your own is inappropriate. -1 life" },
+                    { text: "Wish them well", correct: true, message: "Mature response! You're both moving on respectfully." },
+                    { text: "Tell your current partner about it", correct: true, message: "Good communication! Your partner will appreciate your transparency." }
+                ]
+            },
+            {
+                id: 10,
+                title: "Ex's Final Text",
+                description: "Your ex sent a final text saying goodbye. You're in a new relationship.",
+                messages: [
+                    { sender: "ex", text: "This is my last text to you. Just wanted to say goodbye and wish you happiness." }
+                ],
+                choices: [
+                    { text: "Reply with a long goodbye message", correct: false, penalty: 1, message: "Long goodbye messages with an ex while in a new relationship are risky. -1 life" },
+                    { text: "Send a short respectful reply", correct: true, message: "Good choice! A brief, respectful reply is appropriate." },
+                    { text: "Tell your current partner about it", correct: true, message: "Honesty is important! Your partner will appreciate your transparency." }
+                ]
+            },
+
+            // LEVELS 11-20: THIRD PARTY ISSUES
+            {
+                id: 11,
+                title: "Cheating Partner",
                 description: "You found out your current partner is cheating on you with someone else.",
                 messages: [
                     { sender: "friend", text: "I saw your partner with someone else at the mall. They looked really close." },
@@ -436,9 +577,146 @@
                 ]
             },
             {
-                id: 3,
-                title: "Moving On",
-                description: "You've just broken up with your partner. It's time to move on.",
+                id: 12,
+                title: "Suspicious Behavior",
+                description: "Your partner has been acting distant and secretive lately.",
+                messages: [
+                    { sender: "partner", text: "I have to work late again tonight." },
+                    { sender: "you", text: "This is the third time this week. Is everything okay?" },
+                    { sender: "partner", text: "Yes, just busy with a project." }
+                ],
+                choices: [
+                    { text: "Trust your partner and give space", correct: true, message: "Trust is important in a relationship. Giving space shows maturity." },
+                    { text: "Show up at their workplace unannounced", correct: false, penalty: 1, message: "That's invasive and shows lack of trust. -1 life" },
+                    { text: "Accuse them of cheating", correct: false, penalty: 2, message: "Accusations without evidence can damage the relationship. -2 lives" }
+                ]
+            },
+            {
+                id: 13,
+                title: "Third Party Confession",
+                description: "Someone confessed to you that they have feelings for your partner.",
+                messages: [
+                    { sender: "friend", text: "I need to tell you something... I have feelings for your partner." },
+                    { sender: "you", text: "What? How could you say that?" },
+                    { sender: "friend", text: "I just thought you should know. I won't act on it, I promise." }
+                ],
+                choices: [
+                    { text: "Tell your partner immediately", correct: true, message: "Honesty is the best policy! Your partner deserves to know." },
+                    { text: "Cut off the friendship", correct: false, penalty: 1, message: "Cutting off the friendship without talking to your partner is rash. -1 life" },
+                    { text: "Keep it a secret", correct: false, penalty: 2, message: "Secrets destroy relationships. This will come back to haunt you. -2 lives" }
+                ]
+            },
+            {
+                id: 14,
+                title: "Partner's Ex",
+                description: "Your partner's ex keeps contacting them and it's making you uncomfortable.",
+                messages: [
+                    { sender: "partner", text: "My ex texted me again. They want to meet up for closure." },
+                    { sender: "you", text: "How do you feel about that?" },
+                    { sender: "partner", text: "I think it might be good for both of us to get closure." }
+                ],
+                choices: [
+                    { text: "Support your partner's decision", correct: true, message: "Trust is important! Supporting your partner shows maturity." },
+                    { text: "Forbid them from meeting", correct: false, penalty: 1, message: "Forbidding your partner from meeting their ex shows insecurity. -1 life" },
+                    { text: "Demand to go with them", correct: false, penalty: 1, message: "Demanding to go shows lack of trust in your partner. -1 life" }
+                ]
+            },
+            {
+                id: 15,
+                title: "Workplace Flirting",
+                description: "Your partner mentioned a coworker who flirts with them at work.",
+                messages: [
+                    { sender: "partner", text: "There's this person at work who keeps flirting with me." },
+                    { sender: "you", text: "What do you do when that happens?" },
+                    { sender: "partner", text: "I try to ignore it, but they're persistent." }
+                ],
+                choices: [
+                    { text: "Trust your partner to handle it", correct: true, message: "Trust is essential! Your partner is handling it appropriately." },
+                    { text: "Demand they quit their job", correct: false, penalty: 2, message: "Demanding your partner quit their job is extreme and controlling. -2 lives" },
+                    { text: "Show up at their workplace", correct: false, penalty: 1, message: "Showing up unannounced is invasive and shows distrust. -1 life" }
+                ]
+            },
+            {
+                id: 16,
+                title: "Social Media Suspicion",
+                description: "You noticed your partner liking and commenting on someone else's posts frequently.",
+                messages: [
+                    { sender: "you", text: "I noticed you've been interacting a lot with this person on social media." },
+                    { sender: "partner", text: "They're just a friend from college. Why are you checking up on me?" },
+                    { sender: "you", text: "It just seems like more than friendship." }
+                ],
+                choices: [
+                    { text: "Have an honest conversation", correct: true, message: "Communication is key! Addressing concerns openly is healthy." },
+                    { text: "Demand they stop interacting", correct: false, penalty: 1, message: "Demanding they stop is controlling and shows insecurity. -1 life" },
+                    { text: "Start monitoring all their activity", correct: false, penalty: 2, message: "Monitoring your partner's activity is a breach of trust. -2 lives" }
+                ]
+            },
+            {
+                id: 17,
+                title: "Third Party Invitation",
+                description: "Your partner was invited to a party by someone who has a crush on them.",
+                messages: [
+                    { sender: "partner", text: "I was invited to a party by this person who I know has a crush on me." },
+                    { sender: "you", text: "Are you planning to go?" },
+                    { sender: "partner", text: "I was thinking about it, but only if you're okay with it." }
+                ],
+                choices: [
+                    { text: "Trust your partner to go alone", correct: true, message: "Trust is important! Your partner is being considerate by asking." },
+                    { text: "Forbid them from going", correct: false, penalty: 1, message: "Forbidding your partner from going shows insecurity. -1 life" },
+                    { text: "Demand to go with them", correct: false, penalty: 1, message: "Demanding to go shows lack of trust in your partner. -1 life" }
+                ]
+            },
+            {
+                id: 18,
+                title: "Secret Messages",
+                description: "You accidentally saw a message on your partner's phone from someone suspicious.",
+                messages: [
+                    { sender: "partner", text: "Why were you looking through my phone?" },
+                    { sender: "you", text: "I wasn't trying to, I just saw this message from someone named Alex." },
+                    { sender: "partner", text: "Alex is just a friend. You shouldn't invade my privacy." }
+                ],
+                choices: [
+                    { text: "Apologize and discuss trust issues", correct: true, message: "Acknowledging the mistake and discussing trust is the mature approach." },
+                    { text: "Demand to see all their messages", correct: false, penalty: 2, message: "Demanding to see all messages is controlling and invasive. -2 lives" },
+                    { text: "Accuse them of cheating", correct: false, penalty: 2, message: "Accusations without evidence will damage your relationship. -2 lives" }
+                ]
+            },
+            {
+                id: 19,
+                title: "Third Party Gift",
+                description: "Your partner received an expensive gift from someone else.",
+                messages: [
+                    { sender: "partner", text: "Look what this person gave me as a thank you gift for helping them." },
+                    { sender: "you", text: "That's a very expensive gift for just helping someone." },
+                    { sender: "partner", text: "They're just generous. There's nothing between us." }
+                ],
+                choices: [
+                    { text: "Trust your partner's explanation", correct: true, message: "Trust is essential! Your partner is being transparent about the gift." },
+                    { text: "Demand they return the gift", correct: false, penalty: 1, message: "Demanding they return the gift shows insecurity. -1 life" },
+                    { text: "Accuse them of accepting bribes", correct: false, penalty: 2, message: "Accusations without evidence are harmful to the relationship. -2 lives" }
+                ]
+            },
+            {
+                id: 20,
+                title: "Third Party Ultimatum",
+                description: "Someone gave your partner an ultimatum: choose them or you.",
+                messages: [
+                    { sender: "partner", text: "This person told me I have to choose between them and you." },
+                    { sender: "you", text: "What did you say?" },
+                    { sender: "partner", text: "I told them I choose you, of course. But they're not backing off." }
+                ],
+                choices: [
+                    { text: "Support your partner and stand together", correct: true, message: "Unity is strength! Standing together against outside interference is best." },
+                    { text: "Break up to save your partner from pressure", correct: false, penalty: 2, message: "Breaking up under pressure shows weakness and solves nothing. -2 lives" },
+                    { text: "Confront the third party yourself", correct: false, penalty: 1, message: "Confronting the third party yourself could escalate the situation. -1 life" }
+                ]
+            },
+
+            // LEVELS 21-30: MOVING ON
+            {
+                id: 21,
+                title: "Fresh Breakup",
+                description: "You just broke up with your partner. It's time to move on.",
                 messages: [
                     { sender: "you", text: "I think we need to break up. This isn't working anymore." },
                     { sender: "ex", text: "Please give me another chance. I can change!" },
@@ -451,8 +729,145 @@
                 ]
             },
             {
-                id: 4,
-                title: "Rebound Relationship",
+                id: 22,
+                title: "Deleting Memories",
+                description: "After a breakup, you're deciding what to do with all the photos and memories.",
+                messages: [
+                    { sender: "friend", text: "You should delete all those photos of your ex. It's time to move on." },
+                    { sender: "you", text: "I don't know if I'm ready to let go of all those memories yet." },
+                    { sender: "friend", text: "Keeping them will only make it harder to move on." }
+                ],
+                choices: [
+                    { text: "Delete everything immediately", correct: false, penalty: 1, message: "Forcing yourself to delete everything before you're ready can be traumatic. -1 life" },
+                    { text: "Keep them for now but set a timeline", correct: true, message: "Good compromise! You're acknowledging your feelings while planning to move forward." },
+                    { text: "Look through them all one more time", correct: false, penalty: 1, message: "Reliving all the memories will make it harder to move on. -1 life" }
+                ]
+            },
+            {
+                id: 23,
+                title: "Ex's Stuff",
+                description: "Your ex left some of their belongings at your place after the breakup.",
+                messages: [
+                    { sender: "ex", text: "I need to come pick up my stuff. When can I come over?" },
+                    { sender: "you", text: "I can leave it outside for you to pick up." },
+                    { sender: "ex", text: "I'd rather come inside to get it. We need to talk." }
+                ],
+                choices: [
+                    { text: "Let them come inside", correct: false, penalty: 1, message: "Letting your ex inside after a breakup can lead to mixed signals. -1 life" },
+                    { text: "Leave it outside as planned", correct: true, message: "Good boundaries! You're protecting your healing process." },
+                    { text: "Mail their stuff to them", correct: true, message: "Great solution! No contact needed while you move on." }
+                ]
+            },
+            {
+                id: 24,
+                title: "Social Media Cleanup",
+                description: "You're deciding what to do with your ex on social media after the breakup.",
+                messages: [
+                    { sender: "friend", text: "You should unfriend or block your ex on social media." },
+                    { sender: "you", text: "I don't know if that's necessary. We can still be friends, right?" },
+                    { sender: "friend", text: "Seeing their posts will only make it harder to move on." }
+                ],
+                choices: [
+                    { text: "Keep them as friends", correct: false, penalty: 1, message: "Keeping your ex as friends on social media will make it harder to move on. -1 life" },
+                    { text: "Unfriend but don't block", correct: true, message: "Good compromise! You're creating distance without being extreme." },
+                    { text: "Block them completely", correct: true, message: "Sometimes blocking is necessary for your mental health. Good choice!" }
+                ]
+            },
+            {
+                id: 25,
+                title: "Mutual Friends",
+                description: "After the breakup, you're figuring out how to handle mutual friends.",
+                messages: [
+                    { sender: "friend", text: "Your ex asked if we could all hang out like before." },
+                    { sender: "you", text: "I don't think that's a good idea right now." },
+                    { sender: "friend", text: "But we don't want to choose sides. Can't you just be civil?" }
+                ],
+                choices: [
+                    { text: "Agree to hang out as a group", correct: false, penalty: 1, message: "Forcing yourself to hang out with your ex too soon will hinder your healing. -1 life" },
+                    { text: "Explain you need space right now", correct: true, message: "Good communication! Your friends will understand your need for space." },
+                    { text: "Demand your friends choose sides", correct: false, penalty: 2, message: "Forcing friends to choose sides is unfair and will damage friendships. -2 lives" }
+                ]
+            },
+            {
+                id: 26,
+                title: "Ex's Birthday",
+                description: "It's your ex's birthday shortly after the breakup.",
+                messages: [
+                    { sender: "friend", text: "It's your ex's birthday tomorrow. Are you going to wish them happy birthday?" },
+                    { sender: "you", text: "I don't know if that's a good idea." },
+                    { sender: "friend", text: "It might be a nice gesture to show there's no hard feelings." }
+                ],
+                choices: [
+                    { text: "Send a birthday message", correct: false, penalty: 1, message: "Contacting your ex too soon after a breakup can reopen wounds. -1 life" },
+                    { text: "Skip it this year", correct: true, message: "Good choice! You're giving yourself space to heal." },
+                    { text: "Have a friend pass along birthday wishes", correct: true, message: "Compromise! You're being considerate without direct contact." }
+                ]
+            },
+            {
+                id: 27,
+                title: "Running Into Ex",
+                description: "You unexpectedly run into your ex at a place you both used to go.",
+                messages: [
+                    { sender: "ex", text: "Hey, it's been a while. How have you been?" },
+                    { sender: "you", text: "I've been okay. Just trying to move on." },
+                    { sender: "ex", text: "I miss you. Can we talk sometime?" }
+                ],
+                choices: [
+                    { text: "Agree to meet up", correct: false, penalty: 1, message: "Meeting up with your ex too soon can set back your healing. -1 life" },
+                    { text: "Politely decline", correct: true, message: "Good boundaries! You're protecting your healing process." },
+                    { text: "Give them your number but don't commit", correct: false, penalty: 1, message: "Giving your number sends mixed signals. -1 life" }
+                ]
+            },
+            {
+                id: 28,
+                title: "Ex's Family",
+                description: "Your ex's family members are still contacting you after the breakup.",
+                messages: [
+                    { sender: "ex's mom", text: "We miss you, dear. When are you coming over for dinner?" },
+                    { sender: "you", text: "I don't think that's appropriate after the breakup." },
+                    { sender: "ex's mom", text: "But we still consider you family. Can't we stay in touch?" }
+                ],
+                choices: [
+                    { text: "Continue seeing the family", correct: false, penalty: 1, message: "Continuing to see your ex's family will make it harder to move on. -1 life" },
+                    { text: "Explain you need space", correct: true, message: "Good boundaries! You're protecting your healing process." },
+                    { text: "See them secretly", correct: false, penalty: 2, message: "Secret meetings will only complicate your healing and could hurt your ex. -2 lives" }
+                ]
+            },
+            {
+                id: 29,
+                title: "Ex's New Relationship",
+                description: "You found out your ex is already in a new relationship shortly after your breakup.",
+                messages: [
+                    { sender: "friend", text: "I saw your ex with someone new. They looked really happy together." },
+                    { sender: "you", text: "That was fast. We just broke up a month ago." },
+                    { sender: "friend", text: "I know it hurts, but you need to focus on moving on too." }
+                ],
+                choices: [
+                    { text: "Confront your ex about it", correct: false, penalty: 1, message: "Confronting your ex about their new relationship will only cause more pain. -1 life" },
+                    { text: "Focus on your own healing", correct: true, message: "Good choice! Your ex's relationship has nothing to do with your healing." },
+                    { text: "Try to make them jealous", correct: false, penalty: 2, message: "Trying to make your ex jealous is immature and will delay your healing. -2 lives" }
+                ]
+            },
+            {
+                id: 30,
+                title: "Moving On Milestone",
+                description: "It's been a while since the breakup. You're reflecting on your healing journey.",
+                messages: [
+                    { sender: "you", text: "I can't believe it's been three months since the breakup." },
+                    { sender: "friend", text: "How are you feeling now? Have you moved on?" },
+                    { sender: "you", text: "I think I'm finally starting to heal." }
+                ],
+                choices: [
+                    { text: "Reach out to your ex", correct: false, penalty: 2, message: "Reaching out now would undo all your progress. -2 lives" },
+                    { text: "Continue focusing on yourself", correct: true, message: "Excellent! You're on the right path to complete healing." },
+                    { text: "Start dating again immediately", correct: false, penalty: 1, message: "Rushing into a new relationship before you're ready is a rebound. -1 life" }
+                ]
+            },
+
+            // LEVELS 31-40: REBOUND RELATIONSHIPS
+            {
+                id: 31,
+                title: "Rebound Opportunity",
                 description: "Your friend suggests you start dating someone new right after your breakup.",
                 messages: [
                     { sender: "friend", text: "You should go out with Jamie. They're really into you!" },
@@ -466,18 +881,1052 @@
                 ]
             },
             {
-                id: 5,
-                title: "The Third Wheel",
-                description: "You're hanging out with your friend and their partner, feeling like a third wheel.",
+                id: 32,
+                title: "Rebound Warning Signs",
+                description: "You started dating someone new but find yourself comparing them to your ex.",
                 messages: [
-                    { sender: "friend", text: "Hey, want to join us for dinner tonight?" },
-                    { sender: "you", text: "Sure, but won't I be intruding on your date?" },
-                    { sender: "friend", text: "No way! The more the merrier!" }
+                    { sender: "new partner", text: "You seem distracted tonight. Is everything okay?" },
+                    { sender: "you", text: "I'm sorry, I was just thinking about my ex." },
+                    { sender: "new partner", text: "Oh... do you need more time before dating again?" }
                 ],
                 choices: [
-                    { text: "Go and feel awkward all night", correct: false, penalty: 1, message: "You should have been honest about your feelings. -1 life" },
-                    { text: "Politely decline and make other plans", correct: true, message: "Good call! It's important to recognize when you need space." },
-                    { text: "Bring your own date without telling them", correct: false, penalty: 1, message: "Surprising them with an extra guest isn't considerate. -1 life" }
+                    { text: "Reassure them you're over your ex", correct: false, penalty: 1, message: "Lying about your feelings will only hurt both of you in the long run. -1 life" },
+                    { text: "Be honest about your feelings", correct: true, message: "Honesty is the best policy! Your new partner will appreciate your transparency." },
+                    { text: "Break up to avoid hurting them", correct: false, penalty: 1, message: "Breaking up without talking first is premature. -1 life" }
+                ]
+            },
+            {
+                id: 33,
+                title: "Rebound Realization",
+                description: "You realize you only got into this new relationship to make your ex jealous.",
+                messages: [
+                    { sender: "you", text: "I think I only started dating you to make my ex jealous." },
+                    { sender: "new partner", text: "What? That's not fair to me at all." },
+                    { sender: "you", text: "I know, I'm sorry. I wasn't thinking clearly." }
+                ],
+                choices: [
+                    { text: "Continue the relationship anyway", correct: false, penalty: 2, message: "Continuing a relationship for the wrong reasons will hurt both of you. -2 lives" },
+                    { text: "End the relationship honestly", correct: true, message: "Good choice! Ending it honestly is the respectful thing to do." },
+                    { text: "Pretend it's not about your ex", correct: false, penalty: 2, message: "Lying to yourself and your partner will only cause more pain. -2 lives" }
+                ]
+            },
+            {
+                id: 34,
+                title: "Rebound Pressure",
+                description: "Your new partner is pressuring you to define the relationship quickly.",
+                messages: [
+                    { sender: "new partner", text: "We've been dating for two weeks. When are we going to make it official?" },
+                    { sender: "you", text: "I'm not sure if I'm ready for that yet." },
+                    { sender: "new partner", text: "If you're not serious about this, maybe we shouldn't continue." }
+                ],
+                choices: [
+                    { text: "Give in to the pressure", correct: false, penalty: 1, message: "Giving in to pressure before you're ready is a recipe for disaster. -1 life" },
+                    { text: "Explain you need more time", correct: true, message: "Good communication! Setting boundaries is important in any relationship." },
+                    { text: "Break up to avoid the pressure", correct: false, penalty: 1, message: "Breaking up without communicating your needs is premature. -1 life" }
+                ]
+            },
+            {
+                id: 35,
+                title: "Rebound Comparison",
+                description: "You keep comparing your new partner to your ex in your head.",
+                messages: [
+                    { sender: "you", text: "My ex used to do this differently..." },
+                    { sender: "new partner", text: "You're thinking about your ex again, aren't you?" },
+                    { sender: "you", text: "I'm sorry, I can't help it sometimes." }
+                ],
+                choices: [
+                    { text: "Continue comparing them", correct: false, penalty: 1, message: "Constant comparisons will prevent you from appreciating your new partner. -1 life" },
+                    { text: "Focus on their unique qualities", correct: true, message: "Good mindset! Every person is unique and deserves to be appreciated for who they are." },
+                    { text: "Break up because they're not your ex", correct: false, penalty: 2, message: "Breaking up because they're not your ex is unfair to both of you. -2 lives" }
+                ]
+            },
+            {
+                id: 36,
+                title: "Rebound Intimacy",
+                description: "Your new partner wants to take the relationship to the next level physically.",
+                messages: [
+                    { sender: "new partner", text: "I really care about you. Are you ready to take things to the next level?" },
+                    { sender: "you", text: "I'm not sure if I'm ready for that yet." },
+                    { sender: "new partner", text: "It's been a month. Most couples would have by now." }
+                ],
+                choices: [
+                    { text: "Give in to avoid conflict", correct: false, penalty: 1, message: "Intimacy should never be about avoiding conflict. -1 life" },
+                    { text: "Explain you need more time", correct: true, message: "Good boundaries! You should only move at a pace you're comfortable with." },
+                    { text: "Break up to avoid the pressure", correct: false, penalty: 1, message: "Breaking up over physical intimacy without communication is premature. -1 life" }
+                ]
+            },
+            {
+                id: 37,
+                title: "Rebound Social Media",
+                description: "Your new partner wants to make your relationship public on social media.",
+                messages: [
+                    { sender: "new partner", text: "When are you going to change your relationship status?" },
+                    { sender: "you", text: "I'm not sure if I'm ready for that yet." },
+                    { sender: "new partner", text: "If you're not ready to go public, maybe you're not serious about us." }
+                ],
+                choices: [
+                    { text: "Change your status to make them happy", correct: false, penalty: 1, message: "Making your relationship public before you're ready can cause stress. -1 life" },
+                    { text: "Explain your concerns", correct: true, message: "Good communication! Your partner should respect your pace." },
+                    { text: "Break up over the disagreement", correct: false, penalty: 1, message: "Breaking up over social media status is premature. -1 life" }
+                ]
+            },
+            {
+                id: 38,
+                title: "Rebound Meeting Friends",
+                description: "Your new partner wants you to meet their friends and family.",
+                messages: [
+                    { sender: "new partner", text: "My friends are having a party this weekend. I'd love for you to come." },
+                    { sender: "you", text: "I'm not sure if I'm ready for that yet." },
+                    { sender: "new partner", text: "It's been over a month. What are you waiting for?" }
+                ],
+                choices: [
+                    { text: "Go to the party despite your doubts", correct: false, penalty: 1, message: "Going before you're ready can create anxiety and discomfort. -1 life" },
+                    { text: "Explain you need more time", correct: true, message: "Good communication! Your partner should understand your need to move at your own pace." },
+                    { text: "Break up to avoid the situation", correct: false, penalty: 1, message: "Breaking up without discussing your feelings is premature. -1 life" }
+                ]
+            },
+            {
+                id: 39,
+                title: "Rebound Future Plans",
+                description: "Your new partner is already making long-term plans for your relationship.",
+                messages: [
+                    { sender: "new partner", text: "I was thinking we could go on vacation together next summer." },
+                    { sender: "you", text: "That's a long way off. We've only been dating a month." },
+                    { sender: "new partner", text: "I like to plan ahead. Don't you see a future with me?" }
+                ],
+                choices: [
+                    { text: "Agree to the plans to make them happy", correct: false, penalty: 1, message: "Making long-term plans too early can create pressure and expectations. -1 life" },
+                    { text: "Explain you want to take things slow", correct: true, message: "Good communication! It's important to be on the same page about the pace of the relationship." },
+                    { text: "Break up to avoid the pressure", correct: false, penalty: 1, message: "Breaking up without discussing your concerns is premature. -1 life" }
+                ]
+            },
+            {
+                id: 40,
+                title: "Rebound Realization",
+                description: "You realize you're not over your ex and this new relationship isn't fair to anyone.",
+                messages: [
+                    { sender: "you", text: "I need to be honest with you. I don't think I'm over my ex yet." },
+                    { sender: "new partner", text: "I knew it. You were just using me as a rebound." },
+                    { sender: "you", text: "I'm so sorry. I didn't realize it until now." }
+                ],
+                choices: [
+                    { text: "Continue the relationship anyway", correct: false, penalty: 2, message: "Continuing when you're not over your ex is unfair to both of you. -2 lives" },
+                    { text: "End the relationship honestly", correct: true, message: "Good choice! Ending it honestly is the respectful thing to do for both of you." },
+                    { text: "Pretend everything is fine", correct: false, penalty: 2, message: "Pretending will only lead to more hurt feelings later. -2 lives" }
+                ]
+            },
+
+            // LEVELS 41-50: BREAK UP GAMES
+            {
+                id: 41,
+                title: "Silent Treatment",
+                description: "Your partner is giving you the silent treatment after an argument.",
+                messages: [
+                    { sender: "you", text: "Can we talk about what happened yesterday?" },
+                    { sender: "partner", text: "..." },
+                    { sender: "you", text: "Please, I want to resolve this." }
+                ],
+                choices: [
+                    { text: "Keep trying to get them to talk", correct: false, penalty: 1, message: "Pursuing someone giving the silent treatment can enable the behavior. -1 life" },
+                    { text: "Give them space and wait", correct: true, message: "Good choice! Sometimes space is needed before productive conversation can happen." },
+                    { text: "Give them the silent treatment back", correct: false, penalty: 1, message: "Retaliating with silence will only escalate the conflict. -1 life" }
+                ]
+            },
+            {
+                id: 42,
+                title: "Breakup Threats",
+                description: "Your partner threatens to break up with you during every argument.",
+                messages: [
+                    { sender: "partner", text: "If you don't change, I'm leaving you!" },
+                    { sender: "you", text: "We should be able to discuss issues without threats." },
+                    { sender: "partner", text: "Maybe we shouldn't be together then!" }
+                ],
+                choices: [
+                    { text: "Give in to avoid the breakup", correct: false, penalty: 1, message: "Giving in to threats reinforces the behavior and creates an unhealthy dynamic. -1 life" },
+                    { text: "Address the threats directly", correct: true, message: "Good approach! Addressing the unhealthy communication pattern is essential." },
+                    { text: "Break up to end the cycle", correct: false, penalty: 1, message: "Breaking up without trying to address the issue might be premature. -1 life" }
+                ]
+            },
+            {
+                id: 43,
+                title: "Hot and Cold",
+                description: "Your partner alternates between being loving and distant.",
+                messages: [
+                    { sender: "partner", text: "I love you so much! You're everything to me." },
+                    { sender: "you", text: "I love you too." },
+                    { sender: "partner", text: "I need some space. Don't contact me for a while." }
+                ],
+                choices: [
+                    { text: "Go along with their mood swings", correct: false, penalty: 1, message: "Going along with inconsistent behavior enables an unhealthy pattern. -1 life" },
+                    { text: "Address the inconsistency", correct: true, message: "Good approach! Addressing the hot and cold behavior is important for your well-being." },
+                    { text: "Play games back", correct: false, penalty: 2, message: "Retaliating with games will only escalate the unhealthy dynamic. -2 lives" }
+                ]
+            },
+            {
+                id: 44,
+                title: "Breaking Up to Make Up",
+                description: "Your partner frequently breaks up with you then wants to get back together.",
+                messages: [
+                    { sender: "partner", text: "We're done. I can't do this anymore." },
+                    { sender: "you", text: "But we just made up yesterday!" },
+                    { sender: "partner", text: "I'm sorry, I didn't mean it. Please take me back." }
+                ],
+                choices: [
+                    { text: "Take them back again", correct: false, penalty: 1, message: "Repeatedly taking someone back after breakups creates an unstable relationship. -1 life" },
+                    { text: "Set boundaries about breakups", correct: true, message: "Good approach! Setting boundaries about the seriousness of breakups is important." },
+                    { text: "Break up for good", correct: false, penalty: 1, message: "Breaking up without trying to address the pattern might be premature. -1 life" }
+                ]
+            },
+            {
+                id: 45,
+                title: "Jealousy Games",
+                description: "Your partner tries to make you jealous by talking about others.",
+                messages: [
+                    { sender: "partner", text: "My coworker asked me out today. They're really attractive." },
+                    { sender: "you", text: "Why are you telling me this?" },
+                    { sender: "partner", text: "Just thought you should know people find me desirable." }
+                ],
+                choices: [
+                    { text: "Get jealous and confront them", correct: false, penalty: 1, message: "Reacting with jealousy gives them the reaction they want. -1 life" },
+                    { text: "Address the behavior calmly", correct: true, message: "Good approach! Addressing the behavior without playing into the game is mature." },
+                    { text: "Try to make them jealous back", correct: false, penalty: 2, message: "Retaliating with jealousy games will only escalate the situation. -2 lives" }
+                ]
+            },
+            {
+                id: 46,
+                title: "Moving Out Threats",
+                description: "Your partner threatens to move out during arguments.",
+                messages: [
+                    { sender: "partner", text: "If you don't start helping more around here, I'm moving out!" },
+                    { sender: "you", text: "We should be able to discuss this without threats." },
+                    { sender: "partner", text: "Maybe I should just leave then!" }
+                ],
+                choices: [
+                    { text: "Give in to avoid them leaving", correct: false, penalty: 1, message: "Giving in to threats reinforces the behavior and creates resentment. -1 life" },
+                    { text: "Address the threats directly", correct: true, message: "Good approach! Addressing the threats is important for a healthy relationship." },
+                    { text: "Help them pack", correct: false, penalty: 1, message: "Escalating the situation won't lead to a productive resolution. -1 life" }
+                ]
+            },
+            {
+                id: 47,
+                title: "Ignoring Texts",
+                description: "Your partner ignores your texts for hours or days then acts like nothing happened.",
+                messages: [
+                    { sender: "you", text: "Did you get my message yesterday?" },
+                    { sender: "partner", text: "Yeah, I was busy." },
+                    { sender: "you", text: "You could have just said that instead of ignoring me." }
+                ],
+                choices: [
+                    { text: "Accept their excuse", correct: false, penalty: 1, message: "Accepting excuses for disrespectful behavior enables it to continue. -1 life" },
+                    { text: "Express how it makes you feel", correct: true, message: "Good communication! Expressing your feelings is important for resolving issues." },
+                    { text: "Start ignoring them back", correct: false, penalty: 1, message: "Retaliating with the same behavior will only escalate the problem. -1 life" }
+                ]
+            },
+            {
+                id: 48,
+                title: "Flirting with Others",
+                description: "Your partner flirts with others in front of you to get a reaction.",
+                messages: [
+                    { sender: "partner", text: "Hey, that's a nice shirt. It really brings out your eyes." },
+                    { sender: "stranger", text: "Thanks! You're too kind." },
+                    { sender: "you", text: "Can we talk about what just happened?" }
+                ],
+                choices: [
+                    { text: "Get angry and confront them", correct: false, penalty: 1, message: "Reacting with anger gives them the reaction they want. -1 life" },
+                    { text: "Address the behavior calmly", correct: true, message: "Good approach! Addressing the behavior without playing into the game is mature." },
+                    { text: "Start flirting with others too", correct: false, penalty: 2, message: "Retaliating with the same behavior will only escalate the situation. -2 lives" }
+                ]
+            },
+            {
+                id: 49,
+                title: "Breaking Up via Text",
+                description: "Your partner breaks up with you via text message.",
+                messages: [
+                    { sender: "partner", text: "I can't do this anymore. We're done." },
+                    { sender: "you", text: "Can we at least talk about this in person?" },
+                    { sender: "partner", text: "There's nothing to talk about. Goodbye." }
+                ],
+                choices: [
+                    { text: "Keep texting to change their mind", correct: false, penalty: 1, message: "Continuing to text after a breakup can come across as desperate. -1 life" },
+                    { text: "Respect their decision and move on", correct: true, message: "Good choice! Respecting their decision shows maturity and self-respect." },
+                    { text: "Show up at their place unannounced", correct: false, penalty: 2, message: "Showing up unannounced after a breakup is invasive and disrespectful. -2 lives" }
+                ]
+            },
+            {
+                id: 50,
+                title: "Breakup Games Realization",
+                description: "You realize your relationship is full of manipulative games and it's time to end it.",
+                messages: [
+                    { sender: "you", text: "I can't keep doing this. Our relationship is full of games and manipulation." },
+                    { sender: "partner", text: "What are you talking about? I love you!" },
+                    { sender: "you", text: "Love shouldn't involve constant mind games and threats." }
+                ],
+                choices: [
+                    { text: "Stay and try to fix it", correct: false, penalty: 2, message: "Staying in a manipulative relationship will only cause more harm. -2 lives" },
+                    { text: "End the relationship for your well-being", correct: true, message: "Good choice! Ending a toxic relationship is an act of self-care and self-respect." },
+                    { text: "Play games back to 'win'", correct: false, penalty: 3, message: "Playing games back will only make the relationship more toxic and harmful. -3 lives" }
+                ]
+            },
+
+            // LEVELS 51-60: TRUST ISSUES
+            {
+                id: 51,
+                title: "Phone Privacy",
+                description: "Your partner is very protective of their phone and gets upset when you touch it.",
+                messages: [
+                    { sender: "you", text: "Can I use your phone to look something up? Mine is dead." },
+                    { sender: "partner", text: "No, use the computer instead." },
+                    { sender: "you", text: "It's just for a minute. What's the big deal?" }
+                ],
+                choices: [
+                    { text: "Drop it and use the computer", correct: false, penalty: 1, message: "Avoiding the issue won't resolve the underlying trust problems. -1 life" },
+                    { text: "Ask why they're so protective", correct: true, message: "Good communication! Addressing the issue directly is important for trust." },
+                    { text: "Wait until they're asleep and check it", correct: false, penalty: 2, message: "Snooping will destroy trust and make the situation worse. -2 lives" }
+                ]
+            },
+            {
+                id: 52,
+                title: "Password Sharing",
+                description: "Your partner refuses to share any passwords with you.",
+                messages: [
+                    { sender: "you", text: "Would you be comfortable sharing your Netflix password with me?" },
+                    { sender: "partner", text: "I don't share my passwords with anyone." },
+                    { sender: "you", text: "Not even with someone you're in a relationship with?" }
+                ],
+                choices: [
+                    { text: "Respect their boundary", correct: true, message: "Good choice! Respecting boundaries is important in a relationship." },
+                    { text: "Pressure them to share", correct: false, penalty: 1, message: "Pressuring someone to share passwords shows insecurity. -1 life" },
+                    { text: "Try to guess their passwords", correct: false, penalty: 2, message: "Trying to guess passwords is a serious breach of trust. -2 lives" }
+                ]
+            },
+            {
+                id: 53,
+                title: "Late Nights",
+                description: "Your partner has been coming home late frequently without explanation.",
+                messages: [
+                    { sender: "partner", text: "I'm going to be late again tonight. Don't wait up." },
+                    { sender: "you", text: "Where are you going to be so late?" },
+                    { sender: "partner", text: "Just out with friends. I'll tell you about it later." }
+                ],
+                choices: [
+                    { text: "Trust them and wait", correct: true, message: "Good choice! Trust is essential in a relationship. Give them the benefit of the doubt." },
+                    { text: "Demand to know where they are", correct: false, penalty: 1, message: "Demanding information shows lack of trust. -1 life" },
+                    { text: "Follow them to see where they go", correct: false, penalty: 2, message: "Following your partner is a serious breach of trust. -2 lives" }
+                ]
+            },
+            {
+                id: 54,
+                title: "Social Media Privacy",
+                description: "Your partner keeps their social media profiles private from you.",
+                messages: [
+                    { sender: "you", text: "I tried to follow you on Instagram but your profile is private." },
+                    { sender: "partner", text: "I keep my profile private for everyone, not just you." },
+                    { sender: "you", text: "But we're in a relationship. Shouldn't we be able to see each other's profiles?" }
+                ],
+                choices: [
+                    { text: "Respect their privacy", correct: true, message: "Good choice! Respecting privacy is important in a healthy relationship." },
+                    { text: "Demand they accept your follow request", correct: false, penalty: 1, message: "Demanding access shows insecurity and lack of trust. -1 life" },
+                    { text: "Create a fake account to follow them", correct: false, penalty: 2, message: "Creating a fake account is deceptive and a serious breach of trust. -2 lives" }
+                ]
+            },
+            {
+                id: 55,
+                title: "Past Relationships",
+                description: "Your partner refuses to talk about their past relationships.",
+                messages: [
+                    { sender: "you", text: "How many serious relationships have you been in before?" },
+                    { sender: "partner", text: "I don't like to talk about my exes." },
+                    { sender: "you", text: "But I think it's important to know each other's history." }
+                ],
+                choices: [
+                    { text: "Respect their boundary", correct: true, message: "Good choice! Respecting boundaries about past relationships is important." },
+                    { text: "Pressure them to share", correct: false, penalty: 1, message: "Pressuring someone to share about their past shows insecurity. -1 life" },
+                    { text: "Ask their friends about their past", correct: false, penalty: 2, message: "Going behind their back to get information is a breach of trust. -2 lives" }
+                ]
+            },
+            {
+                id: 56,
+                title: "Financial Privacy",
+                description: "Your partner is very secretive about their finances.",
+                messages: [
+                    { sender: "you", text: "How much do you make at your job?" },
+                    { sender: "partner", text: "I prefer not to discuss my finances." },
+                    { sender: "you", text: "But we're planning to move in together. Shouldn't we be open about money?" }
+                ],
+                choices: [
+                    { text: "Respect their privacy for now", correct: false, penalty: 1, message: "Financial transparency is important when planning a life together. -1 life" },
+                    { text: "Explain why financial openness is important", correct: true, message: "Good communication! Explaining your perspective is better than demanding." },
+                    { text: "Try to access their bank statements", correct: false, penalty: 2, message: "Trying to access someone's financial information without permission is a serious breach of trust. -2 lives" }
+                ]
+            },
+            {
+                id: 57,
+                title: "Phone Checking",
+                description: "You feel the urge to check your partner's phone when they're not around.",
+                messages: [
+                    { sender: "you", text: "They're in the shower. I could just take a quick look..." },
+                    { sender: "your conscience", text: "This is wrong. You shouldn't invade their privacy." },
+                    { sender: "your doubt", text: "But what if they're hiding something?" }
+                ],
+                choices: [
+                    { text: "Check their phone", correct: false, penalty: 2, message: "Checking your partner's phone without permission is a serious breach of trust. -2 lives" },
+                    { text: "Resist the urge and trust them", correct: true, message: "Good choice! Trust is the foundation of a healthy relationship." },
+                    { text: "Ask to see their phone when they're out", correct: false, penalty: 1, message: "Asking to see their phone shows insecurity and lack of trust. -1 life" }
+                ]
+            },
+            {
+                id: 58,
+                title: "Work Friendships",
+                description: "Your partner has a close friendship with a coworker that makes you uncomfortable.",
+                messages: [
+                    { sender: "partner", text: "My work friend and I are going to lunch together." },
+                    { sender: "you", text: "Is this the same friend you spend all your time with at work?" },
+                    { sender: "partner", text: "Yes, they're a good friend. Why are you asking?" }
+                ],
+                choices: [
+                    { text: "Trust your partner's friendship", correct: true, message: "Good choice! Trust is essential. Workplace friendships are normal and healthy." },
+                    { text: "Demand they stop the friendship", correct: false, penalty: 1, message: "Demanding your partner end a friendship shows insecurity and control. -1 life" },
+                    { text: "Show up at their workplace unannounced", correct: false, penalty: 2, message: "Showing up unannounced is invasive and shows distrust. -2 lives" }
+                ]
+            },
+            {
+                id: 59,
+                title: "Past Infidelity",
+                description: "Your partner cheated in a past relationship and you're worried they might cheat again.",
+                messages: [
+                    { sender: "you", text: "I know you cheated in your last relationship. How do I know you won't cheat on me?" },
+                    { sender: "partner", text: "I made a mistake and learned from it. I'm not that person anymore." },
+                    { sender: "you", text: "But how can I be sure?" }
+                ],
+                choices: [
+                    { text: "Give them the benefit of the doubt", correct: true, message: "Good choice! People can change and grow from their mistakes." },
+                    { text: "Constantly monitor their behavior", correct: false, penalty: 2, message: "Constant monitoring shows insecurity and will damage the relationship. -2 lives" },
+                    { text: "Break up to avoid being cheated on", correct: false, penalty: 1, message: "Breaking up without giving them a chance is premature and unfair. -1 life" }
+                ]
+            },
+            {
+                id: 60,
+                title: "Rebuilding Trust",
+                description: "Your partner betrayed your trust in the past and you're trying to rebuild it.",
+                messages: [
+                    { sender: "partner", text: "I know I hurt you, but I'm trying to be better. Can we work on rebuilding trust?" },
+                    { sender: "you", text: "I want to, but it's hard to let go of what happened." },
+                    { sender: "partner", text: "I understand. I'll do whatever it takes to earn your trust back." }
+                ],
+                choices: [
+                    { text: "Forgive them completely", correct: false, penalty: 1, message: "Forgiveness is important, but trust needs to be earned over time. -1 life" },
+                    { text: "Work together to rebuild trust", correct: true, message: "Good choice! Rebuilding trust takes time and effort from both partners." },
+                    { text: "Hold it over their head forever", correct: false, penalty: 2, message: "Holding past mistakes over their head forever is unhealthy and toxic. -2 lives" }
+                ]
+            },
+
+            // LEVELS 61-70: COMMUNICATION PROBLEMS
+            {
+                id: 61,
+                title: "Avoiding Difficult Topics",
+                description: "Your partner avoids serious conversations and changes the subject.",
+                messages: [
+                    { sender: "you", text: "We need to talk about our future plans." },
+                    { sender: "partner", text: "Did you see that new movie that came out?" },
+                    { sender: "you", text: "Can we please focus on what I was saying?" }
+                ],
+                choices: [
+                    { text: "Let them change the subject", correct: false, penalty: 1, message: "Avoiding important conversations will lead to bigger problems later. -1 life" },
+                    { text: "Gently bring the conversation back", correct: true, message: "Good approach! Gently redirecting shows you value the conversation." },
+                    { text: "Get angry at their avoidance", correct: false, penalty: 1, message: "Getting angry will make them more likely to avoid future conversations. -1 life" }
+                ]
+            },
+            {
+                id: 62,
+                title: "Yelling During Arguments",
+                description: "Your partner raises their voice and yells during disagreements.",
+                messages: [
+                    { sender: "partner", text: "I CAN'T BELIEVE YOU WOULD DO THAT!" },
+                    { sender: "you", text: "Please don't yell. We can discuss this calmly." },
+                    { sender: "partner", text: "I'M NOT YELLING! THIS IS JUST HOW I TALK!" }
+                ],
+                choices: [
+                    { text: "Yell back to match their volume", correct: false, penalty: 1, message: "Yelling back will only escalate the argument and make it worse. -1 life" },
+                    { text: "Stay calm and set a boundary", correct: true, message: "Good approach! Staying calm and setting boundaries is the mature way to handle it." },
+                    { text: "Walk away without resolving", correct: false, penalty: 1, message: "Walking away without resolving the issue leaves it hanging. -1 life" }
+                ]
+            },
+            {
+                id: 63,
+                title: "The Silent Treatment",
+                description: "Your partner gives you the silent treatment when they're upset.",
+                messages: [
+                    { sender: "you", text: "I can tell you're upset. Can we talk about it?" },
+                    { sender: "partner", text: "..." },
+                    { sender: "you", text: "Please, I want to understand what's wrong." }
+                ],
+                choices: [
+                    { text: "Keep trying to get them to talk", correct: false, penalty: 1, message: "Pursuing someone giving the silent treatment can enable the behavior. -1 life" },
+                    { text: "Give them space and wait", correct: true, message: "Good choice! Sometimes space is needed before productive conversation can happen." },
+                    { text: "Get angry at their silence", correct: false, penalty: 1, message: "Getting angry will only make them withdraw further. -1 life" }
+                ]
+            },
+            {
+                id: 64,
+                title: "Assuming the Worst",
+                description: "Your partner always assumes the worst about your intentions.",
+                messages: [
+                    { sender: "you", text: "I'm going out with friends tonight." },
+                    { sender: "partner", text: "You're probably just going to meet up with someone else." },
+                    { sender: "you", text: "What? No, I'm just hanging out with my friends." }
+                ],
+                choices: [
+                    { text: "Defend yourself vigorously", correct: false, penalty: 1, message: "Defending yourself too strongly can make you seem guilty. -1 life" },
+                    { text: "Address their insecurity calmly", correct: true, message: "Good approach! Addressing the insecurity behind the assumption is more effective." },
+                    { text: "Cancel your plans to appease them", correct: false, penalty: 1, message: "Canceling plans to appease insecurity reinforces the behavior. -1 life" }
+                ]
+            },
+            {
+                id: 65,
+                title: "Not Listening",
+                description: "Your partner doesn't listen when you're talking and is often distracted.",
+                messages: [
+                    { sender: "you", text: "I had a really important day at work today..." },
+                    { sender: "partner", text: "Uh-huh... hey, did you see that cat video?" },
+                    { sender: "you", text: "Are you even listening to me?" }
+                ],
+                choices: [
+                    { text: "Let it go and change the subject", correct: false, penalty: 1, message: "Letting it go teaches them that your thoughts aren't important. -1 life" },
+                    { text: "Express that you feel unheard", correct: true, message: "Good approach! Expressing your feelings is important for communication." },
+                    { text: "Stop sharing important things", correct: false, penalty: 1, message: "Withholding communication will damage the relationship. -1 life" }
+                ]
+            },
+            {
+                id: 66,
+                title: "Interrupting",
+                description: "Your partner constantly interrupts you when you're speaking.",
+                messages: [
+                    { sender: "you", text: "I was thinking we could—" },
+                    { sender: "partner", text: "We should go to that new restaurant!" },
+                    { sender: "you", text: "As I was saying, I was thinking we could—" },
+                    { sender: "partner", text: "Oh, I forgot to tell you about my day!" }
+                ],
+                choices: [
+                    { text: "Let them interrupt and stop talking", correct: false, penalty: 1, message: "Letting them interrupt teaches them that your thoughts aren't important. -1 life" },
+                    { text: "Gently point out the interruptions", correct: true, message: "Good approach! Gently pointing it out can help improve communication." },
+                    { text: "Interrupt them back", correct: false, penalty: 1, message: "Interrupting back will only escalate the poor communication pattern. -1 life" }
+                ]
+            },
+            {
+                id: 67,
+                title: "Defensiveness",
+                description: "Your partner gets defensive whenever you bring up concerns.",
+                messages: [
+                    { sender: "you", text: "I feel like we don't spend enough quality time together." },
+                    { sender: "partner", text: "Are you saying I don't care about you? I work hard to provide for us!" },
+                    { sender: "you", text: "That's not what I'm saying at all." }
+                ],
+                choices: [
+                    { text: "Back down and drop the subject", correct: false, penalty: 1, message: "Backing down teaches them that defensiveness works to avoid conversations. -1 life" },
+                    { text: "Reassure them and clarify", correct: true, message: "Good approach! Reassuring and clarifying can help reduce defensiveness." },
+                    { text: "Get angry at their defensiveness", correct: false, penalty: 1, message: "Getting angry will only make them more defensive. -1 life" }
+                ]
+            },
+            {
+                id: 68,
+                title: "Stonewalling",
+                description: "Your partner shuts down completely during serious conversations.",
+                messages: [
+                    { sender: "you", text: "We need to talk about our relationship." },
+                    { sender: "partner", text: "I don't want to talk about this right now." },
+                    { sender: "you", text: "When would be a good time? This is important." },
+                    { sender: "partner", text: "I don't know. Can we just drop it?" }
+                ],
+                choices: [
+                    { text: "Drop the subject for now", correct: false, penalty: 1, message: "Dropping important subjects allows problems to fester. -1 life" },
+                    { text: "Respect their need for space but schedule a time", correct: true, message: "Good compromise! Respecting their need while ensuring the conversation happens." },
+                    { text: "Force the conversation now", correct: false, penalty: 1, message: "Forcing a conversation when someone isn't ready is counterproductive. -1 life" }
+                ]
+            },
+            {
+                id: 69,
+                title: "Passive Aggression",
+                description: "Your partner makes passive aggressive comments instead of addressing issues directly.",
+                messages: [
+                    { sender: "partner", text: "It must be nice to have so much free time to do whatever you want." },
+                    { sender: "you", text: "What do you mean by that?" },
+                    { sender: "partner", text: "Oh, nothing. Just thinking out loud." }
+                ],
+                choices: [
+                    { text: "Ignore the comment", correct: false, penalty: 1, message: "Ignoring passive aggression allows it to continue and build resentment. -1 life" },
+                    { text: "Ask directly what they mean", correct: true, message: "Good approach! Asking directly encourages more honest communication." },
+                    { text: "Make a passive aggressive comment back", correct: false, penalty: 1, message: "Retaliating with passive aggression will only escalate the situation. -1 life" }
+                ]
+            },
+            {
+                id: 70,
+                title: "Communication Breakthrough",
+                description: "After many communication issues, you're ready to have a breakthrough conversation.",
+                messages: [
+                    { sender: "you", text: "We need to talk about how we communicate. It's not working for either of us." },
+                    { sender: "partner", text: "I know. I get defensive and you shut down. It's a bad cycle." },
+                    { sender: "you", text: "How can we work on this together?" }
+                ],
+                choices: [
+                    { text: "Blame them for all the problems", correct: false, penalty: 2, message: "Blaming your partner will prevent any real progress in communication. -2 lives" },
+                    { text: "Take responsibility for your part", correct: true, message: "Excellent! Taking responsibility for your part is the first step to better communication." },
+                    { text: "Suggest couples counseling", correct: true, message: "Great idea! Professional help can provide tools for better communication." }
+                ]
+            },
+
+            // LEVELS 71-80: LONG DISTANCE CHALLENGES
+            {
+                id: 71,
+                title: "Time Zone Differences",
+                description: "You and your partner are in different time zones, making communication difficult.",
+                messages: [
+                    { sender: "partner", text: "I miss you! Can we video call tonight?" },
+                    { sender: "you", text: "It will be 3 AM my time. Can we do it earlier?" },
+                    { sender: "partner", text: "I have work all day. I guess we'll have to skip tonight." }
+                ],
+                choices: [
+                    { text: "Stay up late for the call", correct: false, penalty: 1, message: "Consistently sacrificing sleep will affect your health and well-being. -1 life" },
+                    { text: "Find a compromise time", correct: true, message: "Good choice! Finding a compromise shows you value the relationship while respecting your needs." },
+                    { text: "Skip the call and feel resentful", correct: false, penalty: 1, message: "Skipping without communication will build resentment over time. -1 life" }
+                ]
+            },
+            {
+                id: 72,
+                title: "Missed Calls",
+                description: "Your partner keeps missing your scheduled calls and doesn't apologize.",
+                messages: [
+                    { sender: "you", text: "I waited for your call for an hour. What happened?" },
+                    { sender: "partner", text: "Sorry, something came up." },
+                    { sender: "you", text: "This is the third time this month. Can you please take our calls more seriously?" }
+                ],
+                choices: [
+                    { text: "Accept their excuse", correct: false, penalty: 1, message: "Accepting repeated excuses without discussion enables the behavior. -1 life" },
+                    { text: "Express how it makes you feel", correct: true, message: "Good communication! Expressing your feelings is important for resolving issues." },
+                    { text: "Stop initiating calls", correct: false, penalty: 1, message: "Stopping communication will damage the relationship further. -1 life" }
+                ]
+            },
+            {
+                id: 73,
+                title: "Loneliness",
+                description: "You're feeling lonely in your long distance relationship and crave physical connection.",
+                messages: [
+                    { sender: "you", text: "I miss being able to hug you. This distance is really hard today." },
+                    { sender: "partner", text: "I know, me too. But we'll see each other soon." },
+                    { sender: "you", text: "Soon feels like forever away right now." }
+                ],
+                choices: [
+                    { text: "Find physical comfort elsewhere", correct: false, penalty: 2, message: "Seeking physical comfort elsewhere is cheating and will destroy trust. -2 lives" },
+                    { text: "Express your needs and find alternatives", correct: true, message: "Good approach! Expressing your needs and finding creative solutions is healthy." },
+                    { text: "Bottle up your feelings", correct: false, penalty: 1, message: "Bottling up feelings will lead to resentment and emotional distance. -1 life" }
+                ]
+            },
+            {
+                id: 74,
+                title: "Visitation Plans",
+                description: "Making plans to visit each other is becoming complicated and expensive.",
+                messages: [
+                    { sender: "you", text: "When can we see each other next? The flights are so expensive." },
+                    { sender: "partner", text: "I can't afford to visit until next month." },
+                    { sender: "you", text: "I don't know if I can wait that long." }
+                ],
+                choices: [
+                    { text: "Pressure them to visit sooner", correct: false, penalty: 1, message: "Pressuring them when they can't afford it is unfair and creates resentment. -1 life" },
+                    { text: "Work together to find a solution", correct: true, message: "Good approach! Working together to find solutions strengthens the relationship." },
+                    { text: "Consider ending the relationship", correct: false, penalty: 1, message: "Ending the relationship over financial issues without exploring solutions is premature. -1 life" }
+                ]
+            },
+            {
+                id: 75,
+                title: "Social Life Differences",
+                description: "Your partner seems to be having a great social life while you're feeling isolated.",
+                messages: [
+                    { sender: "partner", text: "Going out with friends again tonight! So much fun!" },
+                    { sender: "you", text: "That sounds nice. I've just been home alone all week." },
+                    { sender: "partner", text: "You should go out too! Don't wait for me." }
+                ],
+                choices: [
+                    { text: "Resent their social life", correct: false, penalty: 1, message: "Resenting their happiness will only make you feel worse and create distance. -1 life" },
+                    { text: "Build your own social life", correct: true, message: "Excellent! Building your own fulfilling life is healthy for you and the relationship." },
+                    { text: "Demand they stay home more", correct: false, penalty: 2, message: "Demanding they limit their social life is controlling and unfair. -2 lives" }
+                ]
+            },
+            {
+                id: 76,
+                title: "Miscommunication",
+                description: "Text messages are leading to misunderstandings because you can't hear tone.",
+                messages: [
+                    { sender: "partner", text: "Whatever." },
+                    { sender: "you", text: "What's that supposed to mean?" },
+                    { sender: "partner", text: "It means whatever. Why are you making a big deal out of it?" }
+                ],
+                choices: [
+                    { text: "Assume the worst", correct: false, penalty: 1, message: "Assuming the worst will escalate the misunderstanding unnecessarily. -1 life" },
+                    { text: "Ask for clarification", correct: true, message: "Good choice! Asking for clarification prevents misunderstandings from growing." },
+                    { text: "Give the silent treatment", correct: false, penalty: 1, message: "The silent treatment will only make the misunderstanding worse. -1 life" }
+                ]
+            },
+            {
+                id: 77,
+                title: "Future Uncertainty",
+                description: "You're unsure about the future of your long distance relationship.",
+                messages: [
+                    { sender: "you", text: "Do you see us eventually living in the same place?" },
+                    { sender: "partner", text: "I don't know. I like my life here." },
+                    { sender: "you", text: "So what does that mean for us?" }
+                ],
+                choices: [
+                    { text: "Ignore the uncertainty", correct: false, penalty: 1, message: "Ignoring uncertainty about the future will lead to bigger problems later. -1 life" },
+                    { text: "Have an honest conversation", correct: true, message: "Good approach! Honest conversations about the future are essential in LDRs." },
+                    { text: "End the relationship to avoid uncertainty", correct: false, penalty: 1, message: "Ending the relationship without discussing the future is premature. -1 life" }
+                ]
+            },
+            {
+                id: 78,
+                title: "Jealousy",
+                description: "You're feeling jealous of the people your partner spends time with.",
+                messages: [
+                    { sender: "partner", text: "Going to lunch with Alex from work today." },
+                    { sender: "you", text: "Alex? Are they the one you're always talking about?" },
+                    { sender: "partner", text: "Yes, they're just a friend. Why?" }
+                ],
+                choices: [
+                    { text: "Accuse them of cheating", correct: false, penalty: 2, message: "Accusing without evidence is unfair and will damage trust. -2 lives" },
+                    { text: "Express your feelings honestly", correct: true, message: "Good approach! Expressing feelings honestly is better than making accusations." },
+                    { text: "Pretend you're fine with it", correct: false, penalty: 1, message: "Pretending you're fine will build resentment over time. -1 life" }
+                ]
+            },
+            {
+                id: 79,
+                title: "Special Occasions",
+                description: "Missing important occasions like birthdays and anniversaries due to distance.",
+                messages: [
+                    { sender: "you", text: "I wish you could be here for my birthday." },
+                    { sender: "partner", text: "Me too. I sent you a gift though." },
+                    { sender: "you", text: "It's not the same as having you here." }
+                ],
+                choices: [
+                    { text: "Make them feel guilty", correct: false, penalty: 1, message: "Making them feel guilty for circumstances beyond their control is unfair. -1 life" },
+                    { text: "Acknowledge the difficulty together", correct: true, message: "Good approach! Acknowledging the difficulty together strengthens your bond." },
+                    { text: "Downplay your feelings", correct: false, penalty: 1, message: "Downplaying your feelings will lead to resentment. -1 life" }
+                ]
+            },
+            {
+                id: 80,
+                title: "Long Distance Decision",
+                description: "After months apart, you need to decide if the long distance relationship is working.",
+                messages: [
+                    { sender: "you", text: "We need to talk about our relationship. Is this working for you?" },
+                    { sender: "partner", text: "I miss you so much, but this distance is really hard." },
+                    { sender: "you", text: "Do you think we should try to close the distance or end it?" }
+                ],
+                choices: [
+                    { text: "End the relationship to avoid the pain", correct: false, penalty: 1, message: "Ending the relationship without exploring all options might be premature. -1 life" },
+                    { text: "Discuss concrete plans to close the distance", correct: true, message: "Excellent! Making concrete plans shows commitment to the relationship." },
+                    { text: "Continue as is without changes", correct: false, penalty: 1, message: "Continuing without addressing the problems will lead to more pain. -1 life" }
+                ]
+            },
+
+            // LEVELS 81-90: FAMILY INTERFERENCE
+            {
+                id: 81,
+                title: "Disapproving Parents",
+                description: "Your partner's parents don't approve of your relationship.",
+                messages: [
+                    { sender: "partner", text: "My parents said they don't think you're right for me." },
+                    { sender: "you", text: "What? Why would they say that?" },
+                    { sender: "partner", text: "They think we're too different. I don't know what to do." }
+                ],
+                choices: [
+                    { text: "Demand your partner choose between you and their parents", correct: false, penalty: 2, message: "Forcing someone to choose between their partner and family is unfair and damaging. -2 lives" },
+                    { text: "Suggest talking to the parents together", correct: true, message: "Good approach! Facing the issue together shows unity and maturity." },
+                    { text: "End the relationship to avoid family conflict", correct: false, penalty: 1, message: "Ending the relationship without trying to address the issue is premature. -1 life" }
+                ]
+            },
+            {
+                id: 82,
+                title: "Meddling Siblings",
+                description: "Your partner's sibling is constantly interfering in your relationship.",
+                messages: [
+                    { sender: "partner", text: "My sister said she saw you talking to your ex yesterday." },
+                    { sender: "you", text: "I was just being polite. We ran into each other." },
+                    { sender: "partner", text: "That's not what she said. She thinks you're cheating." }
+                ],
+                choices: [
+                    { text: "Get angry at the sibling", correct: false, penalty: 1, message: "Getting angry at the sibling will only create more family drama. -1 life" },
+                    { text: "Address the issue with your partner", correct: true, message: "Good approach! Addressing it with your partner shows trust in your relationship." },
+                    { text: "Confront the sibling directly", correct: false, penalty: 1, message: "Confronting the sibling directly could escalate the situation. -1 life" }
+                ]
+            },
+            {
+                id: 83,
+                title: "Family Obligations",
+                description: "Your partner prioritizes family obligations over your relationship.",
+                messages: [
+                    { sender: "partner", text: "I have to cancel our date night. My mom needs help with something." },
+                    { sender: "you", text: "This is the third time this month. Can't someone else help?" },
+                    { sender: "partner", text: "Family comes first. You should understand that." }
+                ],
+                choices: [
+                    { text: "Accept that family always comes first", correct: false, penalty: 1, message: "Always putting family first without balance will damage your relationship. -1 life" },
+                    { text: "Express your feelings about balance", correct: true, message: "Good approach! Expressing your need for balance is important for a healthy relationship." },
+                    { text: "Give them an ultimatum", correct: false, penalty: 2, message: "Ultimatums about family are likely to backfire and cause resentment. -2 lives" }
+                ]
+            },
+            {
+                id: 84,
+                title: "Holiday Conflicts",
+                description: "You and your partner disagree about where to spend holidays.",
+                messages: [
+                    { sender: "you", text: "I thought we would spend Christmas with my family this year." },
+                    { sender: "partner", text: "But we spent Thanksgiving with your family. Christmas should be with mine." },
+                    { sender: "you", text: "We never spend holidays with my family anymore." }
+                ],
+                choices: [
+                    { text: "Insist on your way", correct: false, penalty: 1, message: "Insisting on your way without compromise will create resentment. -1 life" },
+                    { text: "Suggest alternating holidays", correct: true, message: "Excellent! Compromising and alternating holidays is fair to both families." },
+                    { text: "Skip both families and be alone", correct: false, penalty: 1, message: "Skipping both families might please no one and create more conflict. -1 life" }
+                ]
+            },
+            {
+                id: 85,
+                title: "Cultural Differences",
+                description: "Cultural differences between your families are causing tension.",
+                messages: [
+                    { sender: "partner", text: "My parents were offended that you didn't take off your shoes at their house." },
+                    { sender: "you", text: "I didn't know that was expected. No one told me." },
+                    { sender: "partner", text: "They think you were being disrespectful on purpose." }
+                ],
+                choices: [
+                    { text: "Get defensive about the misunderstanding", correct: false, penalty: 1, message: "Getting defensive will make the situation worse and create more tension. -1 life" },
+                    { text: "Apologize and explain", correct: true, message: "Good approach! Apologizing and explaining shows respect and willingness to learn." },
+                    { text: "Blame your partner for not telling you", correct: false, penalty: 1, message: "Blaming your partner will create defensiveness and more conflict. -1 life" }
+                ]
+            },
+            {
+                id: 86,
+                title: "Financial Help",
+                description: "Your partner's family is constantly asking for financial help.",
+                messages: [
+                    { sender: "partner", text: "My brother asked if we could lend him money again." },
+                    { sender: "you", text: "We've already lent him money three times this year." },
+                    { sender: "partner", text: "But he's family. We have to help him." }
+                ],
+                choices: [
+                    { text: "Refuse to help anymore", correct: false, penalty: 1, message: "Refusing without discussion will create conflict between you and your partner. -1 life" },
+                    { text: "Discuss boundaries for financial help", correct: true, message: "Good approach! Setting boundaries together is important for your financial health." },
+                    { text: "Give in to keep the peace", correct: false, penalty: 1, message: "Always giving in will lead to resentment and financial strain. -1 life" }
+                ]
+            },
+            {
+                id: 87,
+                title: "Unwanted Advice",
+                description: "Your family is giving you unwanted advice about your relationship.",
+                messages: [
+                    { sender: "parent", text: "I think you should break up with them. They're not good enough for you." },
+                    { sender: "you", text: "That's not your decision to make." },
+                    { sender: "parent", text: "I'm just looking out for your best interests." }
+                ],
+                choices: [
+                    { text: "Cut off contact with your family", correct: false, penalty: 2, message: "Cutting off family over unwanted advice is extreme and harmful. -2 lives" },
+                    { text: "Set boundaries with your family", correct: true, message: "Good approach! Setting boundaries is healthier than cutting off contact completely." },
+                    { text: "End the relationship to please your family", correct: false, penalty: 2, message: "Ending a relationship to please family is unfair to you and your partner. -2 lives" }
+                ]
+            },
+            {
+                id: 88,
+                title: "Living Arrangements",
+                description: "Your partner's family is pressuring you to live closer to them.",
+                messages: [
+                    { sender: "partner", text: "My parents think we should move closer to them." },
+                    { sender: "you", text: "But my job and family are here. I don't want to move." },
+                    { sender: "partner", text: "They're getting older and need us nearby." }
+                ],
+                choices: [
+                    { text: "Refuse to move completely", correct: false, penalty: 1, message: "Refusing without compromise will create conflict in your relationship. -1 life" },
+                    { text: "Discuss compromises and options", correct: true, message: "Good approach! Discussing compromises shows you value both families." },
+                    { text: "Agree to move but resent it", correct: false, penalty: 1, message: "Agreeing but resenting it will build unhappiness over time. -1 life" }
+                ]
+            },
+            {
+                id: 89,
+                title: "Family Events",
+                description: "Your partner expects you to attend all their family events.",
+                messages: [
+                    { sender: "partner", text: "My cousin's graduation is next weekend. You're coming, right?" },
+                    { sender: "you", text: "I already have plans that day. Can I skip this one?" },
+                    { sender: "partner", text: "But it's important to me that you're there for my family events." }
+                ],
+                choices: [
+                    { text: "Cancel your plans to attend", correct: false, penalty: 1, message: "Always canceling your plans will build resentment over time. -1 life" },
+                    { text: "Explain your need for balance", correct: true, message: "Good approach! Explaining your need for balance is important for a healthy relationship." },
+                    { text: "Refuse to attend any family events", correct: false, penalty: 1, message: "Refusing all events will create conflict and hurt feelings. -1 life" }
+                ]
+            },
+            {
+                id: 90,
+                title: "Family Resolution",
+                description: "After ongoing family interference, you need to find a resolution.",
+                messages: [
+                    { sender: "you", text: "We need to find a way to deal with our families interfering in our relationship." },
+                    { sender: "partner", text: "I know. It's putting a strain on us." },
+                    { sender: "you", text: "How can we present a united front while still respecting our families?" }
+                ],
+                choices: [
+                    { text: "Cut off all family contact", correct: false, penalty: 2, message: "Cutting off all family contact is extreme and harmful to everyone. -2 lives" },
+                    { text: "Set clear boundaries together", correct: true, message: "Excellent! Setting boundaries together protects your relationship while respecting family." },
+                    { text: "Let families continue to interfere", correct: false, penalty: 2, message: "Allowing continued interference will eventually destroy your relationship. -2 lives" }
+                ]
+            },
+
+            // LEVELS 91-100: SOCIAL MEDIA DRAMA
+            {
+                id: 91,
+                title: "Relationship Status",
+                description: "Your partner refuses to change their relationship status on social media.",
+                messages: [
+                    { sender: "you", text: "Would you change your relationship status to 'in a relationship'?" },
+                    { sender: "partner", text: "I don't like to share my personal life on social media." },
+                    { sender: "you", text: "But it's important to me that people know we're together." }
+                ],
+                choices: [
+                    { text: "Drop the subject", correct: false, penalty: 1, message: "Dropping the subject when it's important to you will build resentment. -1 life" },
+                    { text: "Explain why it's important to you", correct: true, message: "Good approach! Explaining your feelings is better than making demands." },
+                    { text: "Give them an ultimatum", correct: false, penalty: 2, message: "Ultimatums about social media are petty and damaging. -2 lives" }
+                ]
+            },
+            {
+                id: 92,
+                title: "Liking Photos",
+                description: "Your partner likes photos of attractive people on social media.",
+                messages: [
+                    { sender: "you", text: "I saw you liked that model's photo. It made me feel insecure." },
+                    { sender: "partner", text: "It's just a photo. It doesn't mean anything." },
+                    { sender: "you", text: "But it makes me feel like I'm not enough for you." }
+                ],
+                choices: [
+                    { text: "Demand they stop liking photos", correct: false, penalty: 1, message: "Demanding they stop is controlling and shows insecurity. -1 life" },
+                    { text: "Express your feelings without accusations", correct: true, message: "Good approach! Expressing feelings without accusations is more effective." },
+                    { text: "Start liking photos of attractive people too", correct: false, penalty: 1, message: "Retaliating will only create more insecurity and drama. -1 life" }
+                ]
+            },
+            {
+                id: 93,
+                title: "Ex's Photos",
+                description: "Your partner still has photos of their ex on social media.",
+                messages: [
+                    { sender: "you", text: "I noticed you still have photos of your ex on your profile." },
+                    { sender: "partner", text: "They're part of my past. I don't see why I should delete them." },
+                    { sender: "you", text: "It makes me uncomfortable that they're still there." }
+                ],
+                choices: [
+                    { text: "Demand they delete the photos", correct: false, penalty: 1, message: "Demanding they delete photos shows insecurity and control. -1 life" },
+                    { text: "Explain your feelings and ask nicely", correct: true, message: "Good approach! Asking nicely is better than making demands." },
+                    { text: "Post photos of your ex to make them jealous", correct: false, penalty: 2, message: "Retaliating with photos of your ex is immature and harmful. -2 lives" }
+                ]
+            },
+            {
+                id: 94,
+                title: "Social Media Arguments",
+                description: "You and your partner had an argument and they posted about it vaguely on social media.",
+                messages: [
+                    { sender: "partner", text: "Some people just don't understand how to be in a relationship." },
+                    { sender: "you", text: "Is that post about us?" },
+                    { sender: "partner", text: "If the shoe fits..." }
+                ],
+                choices: [
+                    { text: "Start a public argument", correct: false, penalty: 2, message: "Public arguments are embarrassing and damaging to the relationship. -2 lives" },
+                    { text: "Address it privately", correct: true, message: "Good choice! Addressing issues privately is more mature and effective." },
+                    { text: "Post a vague response", correct: false, penalty: 1, message: "Posting vague responses will only escalate the social media drama. -1 life" }
+                ]
+            },
+            {
+                id: 95,
+                title: "Flirting in Comments",
+                description: "Your partner leaves flirty comments on someone else's posts.",
+                messages: [
+                    { sender: "you", text: "I saw your comment on their photo. It seemed pretty flirty." },
+                    { sender: "partner", text: "I was just being friendly. You're overreacting." },
+                    { sender: "you", text: "Would you be okay if I left comments like that on someone's photo?" }
+                ],
+                choices: [
+                    { text: "Accuse them of cheating", correct: false, penalty: 2, message: "Accusing them of cheating over comments is extreme and unfair. -2 lives" },
+                    { text: "Explain how it makes you feel", correct: true, message: "Good approach! Explaining your feelings is better than making accusations." },
+                    { text: "Start leaving flirty comments too", correct: false, penalty: 1, message: "Retaliating will only create more insecurity and drama. -1 life" }
+                ]
+            },
+            {
+                id: 96,
+                title: "Social Media Stalking",
+                description: "You find yourself constantly checking your partner's social media activity.",
+                messages: [
+                    { sender: "you", text: "I've been checking who you follow and what you post all the time." },
+                    { sender: "partner", text: "Why? Don't you trust me?" },
+                    { sender: "you", text: "I can't help it. I get anxious when I don't know what you're doing." }
+                ],
+                choices: [
+                    { text: "Continue monitoring their activity", correct: false, penalty: 2, message: "Constant monitoring shows insecurity and will damage trust. -2 lives" },
+                    { text: "Address your anxiety and trust issues", correct: true, message: "Excellent! Addressing the root cause is the healthy way to handle it." },
+                    { text: "Demand access to all their accounts", correct: false, penalty: 2, message: "Demanding access is controlling and a serious breach of privacy. -2 lives" }
+                ]
+            },
+            {
+                id: 97,
+                title: "Unfollowing Each Other",
+                description: "After an argument, your partner unfollows you on social media.",
+                messages: [
+                    { sender: "you", text: "I noticed you unfollowed me on Instagram." },
+                    { sender: "partner", text: "I needed some space after our fight." },
+                    { sender: "you", text: "But unfollowing me seems extreme." }
+                ],
+                choices: [
+                    { text: "Unfollow them back immediately", correct: false, penalty: 1, message: "Retaliating by unfollowing back will only escalate the situation. -1 life" },
+                    { text: "Ask to talk about what happened", correct: true, message: "Good approach! Talking about it is better than reacting emotionally." },
+                    { text: "Give them the silent treatment", correct: false, penalty: 1, message: "The silent treatment will only make the situation worse. -1 life" }
+                ]
+            },
+            {
+                id: 98,
+                title: "Social Media Break",
+                description: "Your partner announces they're taking a break from social media without discussing it with you.",
+                messages: [
+                    { sender: "partner", text: "I'm deactivating all my social media accounts for a while." },
+                    { sender: "you", text: "When did you decide this? We didn't talk about it." },
+                    { sender: "partner", text: "I need a break from all the drama. It's not about you." }
+                ],
+                choices: [
+                    { text: "Get angry about the decision", correct: false, penalty: 1, message: "Getting angry will make them defensive and less likely to communicate. -1 life" },
+                    { text: "Express your feelings about the lack of communication", correct: true, message: "Good approach! Expressing your feelings about communication is important." },
+                    { text: "Take a break from social media too without telling them", correct: false, penalty: 1, message: "Retaliating without communication will only create more issues. -1 life" }
+                ]
+            },
+            {
+                id: 99,
+                title: "Private Messages",
+                description: "You notice your partner is messaging someone frequently on social media.",
+                messages: [
+                    { sender: "you", text: "I see you've been messaging Alex a lot lately." },
+                    { sender: "partner", text: "We're just friends. Why are you checking up on me?" },
+                    { sender: "you", text: "I wasn't checking up, I just noticed." }
+                ],
+                choices: [
+                    { text: "Demand to see the messages", correct: false, penalty: 2, message: "Demanding to see private messages is a serious breach of trust. -2 lives" },
+                    { text: "Express your feelings without accusations", correct: true, message: "Good approach! Expressing feelings without accusations is more effective." },
+                    { text: "Try to access their account", correct: false, penalty: 3, message: "Trying to access their account is a serious violation of trust and privacy. -3 lives" }
+                ]
+            },
+            {
+                id: 100,
+                title: "Social Media Balance",
+                description: "After many social media issues, you're ready to find a healthy balance.",
+                messages: [
+                    { sender: "you", text: "We need to find a healthy way to handle social media in our relationship." },
+                    { sender: "partner", text: "I agree. It's caused too many problems between us." },
+                    { sender: "you", text: "How can we set boundaries that work for both of us?" }
+                ],
+                choices: [
+                    { text: "Ban social media completely", correct: false, penalty: 1, message: "Banning social media completely is extreme and unrealistic. -1 life" },
+                    { text: "Set clear boundaries together", correct: true, message: "Excellent! Setting boundaries together protects your relationship while allowing freedom." },
+                    { text: "Continue as is without changes", correct: false, penalty: 2, message: "Continuing without changes will lead to more social media drama. -2 lives" }
                 ]
             }
         ];
@@ -498,10 +1947,12 @@
         const soundToggleElement = document.getElementById('soundToggle');
         const aiVoiceIndicatorElement = document.getElementById('aiVoiceIndicator');
         const typingIndicatorElement = document.getElementById('typingIndicator');
+        const progressFillElement = document.getElementById('progressFill');
 
         // Initialize game
         function initGame() {
             updateUI();
+            updateProgress();
             loadLevel(gameState.currentLevel);
             
             // Event listeners
@@ -517,9 +1968,15 @@
             soundToggleElement.textContent = gameState.soundEnabled ? '🔊' : '🔇';
         }
 
+        // Update progress bar
+        function updateProgress() {
+            const progress = (gameState.currentLevel - 1) / 100 * 100;
+            progressFillElement.style.width = `${progress}%`;
+        }
+
         // Load a level
         function loadLevel(levelId) {
-            if (levelId > gameLevels.length) {
+            if (levelId > 100) {
                 // All levels completed
                 showGameComplete();
                 return;
@@ -645,7 +2102,7 @@
         // Show game over screen
         function showGameOver() {
             gameState.gameActive = false;
-            gameOverMessageElement.textContent = "Your heart has been broken too many times. Remember: wag contact si ex kahit may iba ka na, hindi ka makamove on.";
+            gameOverMessageElement.textContent = "Your heart has been broken too many times. Remember: wag contact si ex kahit may iba ka na, hindi ka makamove on. Single ka habambuhay kung puro rebound, wasak ka puso talaga, hindi utak pinagana e!";
             gameOverScreenElement.classList.add('active');
         }
 
@@ -664,7 +2121,7 @@
         // Show game complete screen
         function showGameComplete() {
             gameState.gameActive = false;
-            levelCompleteMessageElement.textContent = "Congratulations! You've mastered the art of healthy relationships. Remember: single ka habambuhay kung puro rebound, wasak ka puso talaga, hindi utak pinagana e!";
+            levelCompleteMessageElement.textContent = "Congratulations! You've mastered all 100 levels of healthy relationships. Remember: wag contact si ex kahit may iba ka na, hindi ka makamove on. Single ka habambuhay kung puro rebound, wasak ka puso talaga, hindi utak pinagana e!";
             levelCompleteScreenElement.classList.add('active');
             nextLevelBtnElement.style.display = 'none';
             
@@ -687,6 +2144,7 @@
             nextLevelBtnElement.style.display = 'block';
             
             updateUI();
+            updateProgress();
             loadLevel(gameState.currentLevel);
         }
 
@@ -695,6 +2153,7 @@
             levelCompleteScreenElement.classList.remove('active');
             gameState.currentLevel++;
             updateUI();
+            updateProgress();
             loadLevel(gameState.currentLevel);
         }
 
